@@ -11,3 +11,6 @@ coverage/
 
 .vitepress/cache/
 .vitepress/dist/
+
+__pycache__/
+build/

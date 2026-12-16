@@ -1,0 +1,62 @@
+name: Verify and deploy vork-ui docs
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+# Pull requests cancel their own stale runs; production deployments queue and never cancel midway.
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('ci-{0}', github.ref) || 'vork-ui-production' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install locked dependencies
+        run: |
+          npm install --global pnpm@10.33.3
+          pnpm install --frozen-lockfile
+      - name: Deployment automation tests
+        run: |
+          python3 -m unittest discover -s deploy/automation -p 'test_*.py'
+          bash -n deploy/automation/package-release.sh deploy/automation/receive.sh
+      - name: Lint and formatting
+        run: |
+          pnpm lint
+          pnpm format:check
+      - name: Typecheck
+        run: pnpm typecheck
+      - name: Unit tests
+        run: pnpm test
+      - name: Build library and docs
+        run: pnpm build
+      - name: Package release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          bash deploy/automation/package-release.sh "$GITHUB_SHA" "$RUNNER_TEMP/release"
+          tar --hard-dereference -czf "$RUNNER_TEMP/release.tgz" -C "$RUNNER_TEMP/release" docs REVISION MANIFEST.json
+      - name: Deploy and verify with automatic rollback
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          DEPLOY_KEY: ${{ secrets.VORK_UI_DEPLOY_KEY }}
+          DEPLOY_HOST: ${{ secrets.VORK_UI_DEPLOY_HOST }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.VORK_UI_DEPLOY_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$DEPLOY_KEY" > "$HOME/.ssh/vork-ui-deploy"
+          chmod 600 "$HOME/.ssh/vork-ui-deploy"
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+          trap 'rm -f "$HOME/.ssh/vork-ui-deploy"' EXIT
+          ssh -i "$HOME/.ssh/vork-ui-deploy" -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=15 "ubuntu@$DEPLOY_HOST" "deploy $GITHUB_SHA" < "$RUNNER_TEMP/release.tgz"
+          printf 'Deployed commit `%s` successfully.\n' "$GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"
