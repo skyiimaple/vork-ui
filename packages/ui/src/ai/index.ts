@@ -1,0 +1,34 @@
+export { default as VAiBubble } from './VAiBubble.vue'
+export type { AiBubbleAlign, AiBubbleStatus, AiMessageRole, VAiBubbleProps } from './VAiBubble.vue'
+
+export { default as VAiThinking } from './VAiThinking.vue'
+export type { AiThinkingStatus, VAiThinkingProps } from './VAiThinking.vue'
+
+export { default as VAiToolCall } from './VAiToolCall.vue'
+export type { AiToolCallStatus, VAiToolCallProps } from './VAiToolCall.vue'
+
+export { default as VAiSources } from './VAiSources.vue'
+export type { VAiSourceItem, VAiSourcesProps } from './VAiSources.vue'
+
+export { default as VAiApprovalCard } from './VAiApprovalCard.vue'
+export type {
+  AiApprovalRisk,
+  AiApprovalStatus,
+  VAiApprovalCardProps,
+  VAiApprovalDetail,
+} from './VAiApprovalCard.vue'
+
+export { default as VAiComposer } from './VAiComposer.vue'
+export type { VAiAttachment, VAiComposerProps } from './VAiComposer.vue'
+
+export { default as VAiPrompts } from './VAiPrompts.vue'
+export type { VAiPromptItem, VAiPromptsProps } from './VAiPrompts.vue'
+
+export { default as VAiConversations } from './VAiConversations.vue'
+export type { VAiConversationItem, VAiConversationsProps } from './VAiConversations.vue'
+
+export { default as VAiModelPicker } from './VAiModelPicker.vue'
+export type { VAiModelOption, VAiModelPickerProps } from './VAiModelPicker.vue'
+
+export { default as VAiActionBar } from './VAiActionBar.vue'
+export type { AiFeedbackValue, VAiActionBarProps } from './VAiActionBar.vue'

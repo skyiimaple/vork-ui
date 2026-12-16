@@ -1,0 +1,13 @@
+node_modules/
+dist/
+coverage/
+.env*
+!.env.example
+.DS_Store
+.vscode/
+.idea/
+*.tsbuildinfo
+*.tgz
+
+.vitepress/cache/
+.vitepress/dist/

@@ -1,0 +1,27 @@
+{
+  "name": "vork-ui-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vitepress dev docs --host 127.0.0.1 --port 5176",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs --host 127.0.0.1 --port 5176",
+    "typecheck": "vue-tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "vork-ui": "workspace:*",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.0",
+    "@vue/eslint-config-prettier": "^10.0.0",
+    "@vue/eslint-config-typescript": "^14.0.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-vue": "^10.0.0",
+    "jiti": "^2.0.0",
+    "typescript": "~5.9.3",
+    "vitepress": "^1.6.4",
+    "vue-tsc": "^3.0.0"
+  }
+}

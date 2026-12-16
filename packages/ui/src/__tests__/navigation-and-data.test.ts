@@ -1,0 +1,212 @@
+import { mount } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import { nextTick, ref } from 'vue'
+import {
+  VCodeBlock,
+  VCollapsible,
+  VDataTable,
+  VFileDropzone,
+  VFilterPills,
+  VPagination,
+  VProgressBar,
+  VSegmented,
+  VTabs,
+  VTextClamp,
+  VTree,
+} from '../index'
+
+describe('Navigation and filtering components', () => {
+  it('VSegmented, VTabs, VFilterPills emit expected selection updates', async () => {
+    const seg = ref<string | number>('all')
+    const tab = ref<string | number>('platforms')
+    const filters = ref<Array<string | number>>([])
+    const wrapper = mount({
+      components: { VSegmented, VTabs, VFilterPills },
+      setup: () => ({
+        seg,
+        tab,
+        filters,
+        segOpts: [
+          { label: '全部', value: 'all', count: 4 },
+          { label: '启用', value: 'on' },
+        ],
+        tabItems: [
+          { label: '平台配置', value: 'platforms' },
+          { label: '调用日志', value: 'logs' },
+        ],
+        pillOpts: [
+          { label: 'OpenAI', value: 'openai' },
+          { label: 'DeepSeek', value: 'deepseek' },
+        ],
+      }),
+      template: `
+        <div>
+          <v-segmented v-model="seg" :options="segOpts" />
+          <v-tabs v-model="tab" :items="tabItems" />
+          <v-filter-pills v-model="filters" :options="pillOpts" multiple />
+        </div>
+      `,
+    })
+
+    await wrapper.findAll('.vk-segmented__item')[1]!.trigger('click')
+    expect(seg.value).toBe('on')
+
+    await wrapper.findAll('.vk-tabs__tab')[1]!.trigger('click')
+    expect(tab.value).toBe('logs')
+
+    await wrapper.findAll('.vk-filter-pill')[0]!.trigger('click')
+    await wrapper.findAll('.vk-filter-pill')[1]!.trigger('click')
+    expect(filters.value).toEqual(['openai', 'deepseek'])
+  })
+
+  it('VCollapsible and VPagination toggle and navigate pages', async () => {
+    const pageIndex = ref(1)
+    const wrapper = mount({
+      components: { VCollapsible, VPagination },
+      setup: () => ({ pageIndex }),
+      template: `
+        <div>
+          <v-collapsible title="高级选项">
+            <div class="secret-panel">详情内容</div>
+          </v-collapsible>
+          <v-pagination v-model:page-index="pageIndex" :page-size="20" :total="55" />
+        </div>
+      `,
+    })
+
+    expect(wrapper.find('.secret-panel').exists()).toBe(false)
+    await wrapper.find('.vk-collapsible__trigger').trigger('click')
+    expect(wrapper.find('.secret-panel').exists()).toBe(true)
+
+    await wrapper.find('button[aria-label="下一页"]').trigger('click')
+    expect(pageIndex.value).toBe(2)
+  })
+
+  it('VFileDropzone validates file extension and size', async () => {
+    const wrapper = mount(VFileDropzone, {
+      props: { accept: '.svg', maxSizeBytes: 100 },
+    })
+    const input = wrapper.find('input[type="file"]').element as HTMLInputElement
+
+    const badFile = new File(['hello'], 'test.txt', { type: 'text/plain' })
+    Object.defineProperty(input, 'files', { value: [badFile], configurable: true })
+    await wrapper.find('input[type="file"]').trigger('change')
+    expect(wrapper.emitted('error')?.[0]?.[0]).toContain('不支持的文件类型')
+
+    const goodSvg = new File(['<svg></svg>'], 'anim.svg', { type: 'image/svg+xml' })
+    Object.defineProperty(input, 'files', { value: [goodSvg], configurable: true })
+    await wrapper.find('input[type="file"]').trigger('change')
+    expect(wrapper.emitted('select')?.[0]?.[0]).toHaveLength(1)
+  })
+})
+
+describe('Data display, tree, and text clamp', () => {
+  it('VProgressBar switches tone classes at warningAt and dangerAt thresholds', () => {
+    const warn = mount(VProgressBar, { props: { value: 85, max: 100, showLabel: true } })
+    expect(warn.find('.vk-progress__fill').classes()).toContain('vk-progress__fill--warning')
+
+    const danger = mount(VProgressBar, { props: { value: 100, max: 100 } })
+    expect(danger.find('.vk-progress__fill').classes()).toContain('vk-progress__fill--danger')
+  })
+
+  it('VDataTable renders rows, sorts columns, and supports row selection', async () => {
+    const selected = ref<Array<string | number>>([])
+    const sortKey = ref('')
+    const sortOrder = ref<'asc' | 'desc'>('asc')
+    const wrapper = mount({
+      components: { VDataTable },
+      setup: () => ({
+        selected,
+        sortKey,
+        sortOrder,
+        columns: [
+          { key: 'code', label: '平台', sortable: true },
+          { key: 'status', label: '状态' },
+        ],
+        rows: [
+          { id: 1, code: 'deepseek', status: 'ok' },
+          { id: 2, code: 'openai', status: 'warn' },
+        ],
+      }),
+      template: `
+        <v-data-table
+          v-model:selected-keys="selected"
+          v-model:sort-key="sortKey"
+          v-model:sort-order="sortOrder"
+          :columns="columns"
+          :rows="rows"
+          selectable
+        />
+      `,
+    })
+
+    await wrapper.find('.vk-table__sort').trigger('click')
+    expect(sortKey.value).toBe('code')
+    expect(sortOrder.value).toBe('asc')
+
+    const checkboxes = wrapper.findAll('input[type="checkbox"]')
+    await checkboxes[0]!.setValue(true)
+    expect(selected.value).toEqual([1, 2])
+  })
+
+  it('VCodeBlock toggles copied state and VTree expands & selects nodes', async () => {
+    const codeWrapper = mount(VCodeBlock, { props: { code: 'const x = 1', language: 'ts' } })
+    await codeWrapper.find('button[aria-label="复制代码"]').trigger('click')
+    expect(codeWrapper.text()).toContain('已复制')
+
+    const selectedId = ref<string | number | null>(null)
+    const treeWrapper = mount({
+      components: { VTree },
+      setup: () => ({
+        selectedId,
+        nodes: [
+          {
+            id: 'overview',
+            label: '概览',
+            children: [{ id: 'dashboard', label: '看板' }],
+          },
+        ],
+      }),
+      template: '<v-tree v-model:selected-id="selectedId" :nodes="nodes" />',
+    })
+
+    expect(treeWrapper.text()).not.toContain('看板')
+    await treeWrapper.find('.vk-tree__toggle').trigger('click')
+    expect(treeWrapper.text()).toContain('看板')
+    await treeWrapper.findAll('.vk-tree__row')[1]!.trigger('click')
+    expect(selectedId.value).toBe('dashboard')
+  })
+
+  it('VTextClamp detects overflow and supports inline, fade, and popover modes', async () => {
+    const inlineWrapper = mount(VTextClamp, {
+      props: { text: '这是一段很长的文本内容用于测试多行截断与展开功能', lines: 2, mode: 'fade' },
+    })
+    const bodyEl = inlineWrapper.find('.vk-clamp__body').element as HTMLElement
+    Object.defineProperty(bodyEl, 'clientHeight', { value: 40, configurable: true })
+    Object.defineProperty(bodyEl, 'scrollHeight', { value: 96, configurable: true })
+    inlineWrapper.vm.recheckOverflow()
+    await nextTick()
+
+    expect(inlineWrapper.find('.vk-clamp__mask--surface').exists()).toBe(true)
+    const actionBtn = inlineWrapper.find('.vk-clamp__action')
+    expect(actionBtn.text()).toContain('展开')
+
+    await actionBtn.trigger('click')
+    expect(inlineWrapper.find('.vk-clamp__body').classes()).not.toContain('vk-clamp__body--clamped')
+    expect(inlineWrapper.find('.vk-clamp__action').text()).toContain('收起')
+
+    const popWrapper = mount(VTextClamp, {
+      props: { text: '完整日志错误内容 detail trace', lines: 1, mode: 'popover' },
+    })
+    const popBody = popWrapper.find('.vk-clamp__body').element as HTMLElement
+    Object.defineProperty(popBody, 'clientHeight', { value: 20, configurable: true })
+    Object.defineProperty(popBody, 'scrollHeight', { value: 64, configurable: true })
+    popWrapper.vm.recheckOverflow()
+    await nextTick()
+
+    await popWrapper.find('.vk-clamp__action').trigger('click')
+    await nextTick()
+    expect(document.body.textContent).toContain('完整日志错误内容 detail trace')
+    popWrapper.unmount()
+  })
+})
