@@ -2,6 +2,8 @@
 
 零依赖的 Vue 3 组件库：亮暗双主题设计令牌、可折叠应用壳层、AI 对话组件，内置静态与动效 SVG 图标。
 
+![vork-ui 架构图](./docs/architecture.svg)
+
 - 文档与在线演示：<https://ui.vorkweb.cn>
 - npm 包：[`vork-ui`](https://www.npmjs.com/package/vork-ui)
 - 使用说明：[`packages/ui/README.md`](./packages/ui/README.md)
