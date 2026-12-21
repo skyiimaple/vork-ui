@@ -30,5 +30,20 @@ export type { VAiConversationItem, VAiConversationsProps } from './VAiConversati
 export { default as VAiModelPicker } from './VAiModelPicker.vue'
 export type { VAiModelOption, VAiModelPickerProps } from './VAiModelPicker.vue'
 
+export { default as VAiModelSettings } from './VAiModelSettings.vue'
+export type { VAiModelSettingsProps } from './VAiModelSettings.vue'
+export {
+  DEFAULT_AI_MODEL_SETTINGS_LABELS,
+  cloneAiProviderConfigs,
+  createAiManagedModelId,
+  createAiModelOptionId,
+  createAiProviderId,
+  isAiManagedModelEnabled,
+  isAiProviderEnabled,
+  parseAiModelOptionId,
+  toAiModelPickerOptions,
+} from './model-settings'
+export type { VAiManagedModel, VAiModelSettingsLabels, VAiProviderConfig } from './model-settings'
+
 export { default as VAiActionBar } from './VAiActionBar.vue'
 export type { AiFeedbackValue, VAiActionBarProps } from './VAiActionBar.vue'

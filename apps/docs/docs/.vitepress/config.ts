@@ -130,6 +130,7 @@ export default defineConfig({
           items: [
             { text: 'VAiConversations 会话列表', link: '/ai/conversations' },
             { text: 'VAiModelPicker 模型选择器', link: '/ai/model-picker' },
+            { text: 'VAiModelSettings 模型设置', link: '/ai/model-settings' },
             { text: 'useAiStream 流式状态管理', link: '/ai/use-ai-stream' },
           ],
         },
