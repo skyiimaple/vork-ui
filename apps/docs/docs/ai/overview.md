@@ -38,8 +38,9 @@ import AiWorkbenchDemo from '../.vitepress/demos/AiWorkbenchDemo.vue'
 
 ### 会话、模型与流式调度
 
-| 名称               | 定位                                                                          | 文档                          |
-| ------------------ | ----------------------------------------------------------------------------- | ----------------------------- |
-| `VAiConversations` | 按时间/置顶分组的会话历史侧边列表                                             | [查看详情](/ai/conversations) |
-| `VAiModelPicker`   | 按服务商分组、支持关键词检索与上下文窗口标识的模型选择器                      | [查看详情](/ai/model-picker)  |
-| `useAiStream`      | 统一管理 `AsyncIterable` / SSE 流式状态、`AbortController` 与 `parseSseLines` | [查看详情](/ai/use-ai-stream) |
+| 名称               | 定位                                                                          | 文档                           |
+| ------------------ | ----------------------------------------------------------------------------- | ------------------------------ |
+| `VAiConversations` | 按时间/置顶分组的会话历史侧边列表                                             | [查看详情](/ai/conversations)  |
+| `VAiModelPicker`   | 按服务商分组、支持关键词检索与上下文窗口标识的模型选择器                      | [查看详情](/ai/model-picker)   |
+| `VAiModelSettings` | 多供应商 Base URL / API Key / 模型启用配置面板，纯展示受控                    | [查看详情](/ai/model-settings) |
+| `useAiStream`      | 统一管理 `AsyncIterable` / SSE 流式状态、`AbortController` 与 `parseSseLines` | [查看详情](/ai/use-ai-stream)  |

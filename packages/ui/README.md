@@ -2,6 +2,10 @@
 
 Zero-dependency Vue 3 UI component library, Warm Studio × Obsidian dual-theme design tokens (`--vk-*`), crosshair-collapsible application shell (`VAppShell`), and built-in static & animated SVG icon system.
 
+Current version: **1.1.0**. See [CHANGELOG.md](./CHANGELOG.md).
+
+Publishing is automated from the monorepo with npm trusted publishing: configure the GitHub Actions trusted publisher on npmjs.com, then push a version tag such as `v1.1.0`. See the root [README](../../README.md#发布到-npm).
+
 ## Installation
 
 ```bash
@@ -85,7 +89,7 @@ import { VAppShell, VSidebar, VTopbar, VThemeToggle, VButton, VIcon } from 'vork
 - Supports runtime custom SVG registration via `registerIcons({ 'my-icon': '<svg ...>...</svg>' })` or `vork-ui/icons` subpath.
 - `<VMotionSvg>` sanitizes custom animated `.svg` markup against an element/attribute whitelist and scopes `<defs>` IDs & `@keyframes` names per instance so multiple SVGs on the same page never collide.
 
-### 4. Component Catalog (49 Components + 4 Composables)
+### 4. Component Catalog (50 Components + 4 Composables)
 
 - **Layout**: `VAppShell`, `VSidebar`, `VTopbar`
 - **Icons & Motion**: `VIcon`, `VMotionSvg`
@@ -93,5 +97,5 @@ import { VAppShell, VSidebar, VTopbar, VThemeToggle, VButton, VIcon } from 'vork
 - **Form Controls**: `VButton`, `VIconButton`, `VInput`, `VTextarea`, `VSelect`, `VCheckbox`, `VSwitch`, `VFormField`, `VFileDropzone`
 - **Data Display**: `VCard`, `VBadge`, `VTag`, `VStatCard`, `VProgressBar`, `VDataTable`, `VCodeBlock`, `VEmptyState`, `VSkeleton`, `VTextClamp`
 - **Overlays & Feedback**: `VModal`, `VConfirmDialog`, `VDrawer`, `VPopover`, `VDropdown`, `VCommandPalette`, `VTooltip`, `VToastHost`
-- **AI & Agent**: `VAiBubble`, `VAiThinking`, `VAiToolCall`, `VAiSources`, `VAiApprovalCard`, `VAiComposer`, `VAiPrompts`, `VAiConversations`, `VAiModelPicker`, `VAiActionBar`
+- **AI & Agent**: `VAiBubble`, `VAiThinking`, `VAiToolCall`, `VAiSources`, `VAiApprovalCard`, `VAiComposer`, `VAiPrompts`, `VAiConversations`, `VAiModelPicker`, `VAiModelSettings`, `VAiActionBar`
 - **Composables**: `useTheme`, `useToast`, `useConfirm`, `useAiStream` (`parseSseLines`)

@@ -1,6 +1,6 @@
 # 组件总览
 
-`vork-ui` 共导出 **49 个 Vue 3 组件**（含 10 个 AI 专属组件）与 **4 个组合式函数**，按职责分为以下 7 类。
+`vork-ui` 共导出 **50 个 Vue 3 组件**（含 11 个 AI 专属组件）与 **4 个组合式函数**，按职责分为以下 7 类。
 
 ## 布局与壳层 (3)
 
@@ -71,17 +71,18 @@
 | `VCommandPalette` | 全局命令搜索与键盘导航面板（默认支持 `⌘K` / `Ctrl+K`） | [查看详情](/components/command-palette)  |
 | `VToastHost`      | 全局 Toast 轻提示挂载容器                              | [查看详情](/components/toast)            |
 
-## AI 与 Agent 套件 (10)
+## AI 与 Agent 套件 (11)
 
-| 组件               | 说明                                                    | 文档                          |
-| ------------------ | ------------------------------------------------------- | ----------------------------- |
-| `VAiBubble`        | 支持流式光标、角色对齐与自定义正文插槽的对话气泡        | [查看详情](/ai/bubble)        |
-| `VAiThinking`      | DeepSeek / Claude 风格的深度思考与推理链折叠面板        | [查看详情](/ai/thinking)      |
-| `VAiToolCall`      | Agent / MCP 工具调用状态、耗时与入参出参 JSON 卡片      | [查看详情](/ai/tool-call)     |
-| `VAiSources`       | 检索引用来源展示（胶囊与摘要卡片双布局）                | [查看详情](/ai/sources)       |
-| `VAiApprovalCard`  | 高风险操作人工审批确认卡                                | [查看详情](/ai/approval-card) |
-| `VAiComposer`      | 支持 Enter 发送、IME 防误触、附件胶囊与停止生成的输入器 | [查看详情](/ai/composer)      |
-| `VAiPrompts`       | 网格 / 列表 / 追问胶囊推荐提示词列表                    | [查看详情](/ai/prompts)       |
-| `VAiConversations` | 分组、置顶与增删管理的对话历史列表                      | [查看详情](/ai/conversations) |
-| `VAiModelPicker`   | 支持服务商分组与搜索过滤的模型选择器                    | [查看详情](/ai/model-picker)  |
-| `VAiActionBar`     | 复制、重新生成、赞踩反馈与 Token 耗时元数据栏           | [查看详情](/ai/action-bar)    |
+| 组件               | 说明                                                    | 文档                           |
+| ------------------ | ------------------------------------------------------- | ------------------------------ |
+| `VAiBubble`        | 支持流式光标、角色对齐与自定义正文插槽的对话气泡        | [查看详情](/ai/bubble)         |
+| `VAiThinking`      | DeepSeek / Claude 风格的深度思考与推理链折叠面板        | [查看详情](/ai/thinking)       |
+| `VAiToolCall`      | Agent / MCP 工具调用状态、耗时与入参出参 JSON 卡片      | [查看详情](/ai/tool-call)      |
+| `VAiSources`       | 检索引用来源展示（胶囊与摘要卡片双布局）                | [查看详情](/ai/sources)        |
+| `VAiApprovalCard`  | 高风险操作人工审批确认卡                                | [查看详情](/ai/approval-card)  |
+| `VAiComposer`      | 支持 Enter 发送、IME 防误触、附件胶囊与停止生成的输入器 | [查看详情](/ai/composer)       |
+| `VAiPrompts`       | 网格 / 列表 / 追问胶囊推荐提示词列表                    | [查看详情](/ai/prompts)        |
+| `VAiConversations` | 分组、置顶与增删管理的对话历史列表                      | [查看详情](/ai/conversations)  |
+| `VAiModelPicker`   | 支持服务商分组与搜索过滤的模型选择器                    | [查看详情](/ai/model-picker)   |
+| `VAiModelSettings` | 多供应商接口与模型启用配置面板                          | [查看详情](/ai/model-settings) |
+| `VAiActionBar`     | 复制、重新生成、赞踩反馈与 Token 耗时元数据栏           | [查看详情](/ai/action-bar)     |
