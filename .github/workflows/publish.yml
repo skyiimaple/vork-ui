@@ -24,8 +24,26 @@ jobs:
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
-          node-version: '22'
+          node-version: '22.14.0'
           registry-url: 'https://registry.npmjs.org'
+
+      - name: Use npm CLI that supports trusted publishing
+        run: |
+          set -euo pipefail
+          npm install --global npm@11.21.3
+          node_version="$(node -v | sed 's/^v//')"
+          npm_version="$(npm -v)"
+          echo "Node ${node_version}, npm ${npm_version}"
+          IFS=. read -r node_major node_minor _ <<<"$node_version"
+          IFS=. read -r npm_major npm_minor npm_patch <<<"$npm_version"
+          if (( node_major < 22 || (node_major == 22 && node_minor < 14) )); then
+            echo "Trusted publishing requires Node >= 22.14.0, got ${node_version}." >&2
+            exit 1
+          fi
+          if (( npm_major < 11 || (npm_major == 11 && (npm_minor < 5 || (npm_minor == 5 && npm_patch < 1))) )); then
+            echo "Trusted publishing requires npm >= 11.5.1, got ${npm_version}." >&2
+            exit 1
+          fi
 
       - name: Validate tag matches packages/ui version
         id: version
@@ -103,14 +121,7 @@ jobs:
       - name: Publish packages/ui
         if: steps.npm_check.outputs.skip != 'true'
         working-directory: packages/ui
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NPM_CONFIG_PROVENANCE: 'true'
         run: |
           set -euo pipefail
-          if [[ -z "${NODE_AUTH_TOKEN}" ]]; then
-            echo "Missing repository secret NPM_TOKEN." >&2
-            exit 1
-          fi
-          npm publish --access public --provenance
-          echo "Published vork-ui@${{ steps.version.outputs.version }} with npm provenance." >> "$GITHUB_STEP_SUMMARY"
+          npm publish --access public
+          echo "Published vork-ui@${{ steps.version.outputs.version }} via npm trusted publishing." >> "$GITHUB_STEP_SUMMARY"
