@@ -1,0 +1,116 @@
+name: Publish vork-ui to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: npm-publish-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Validate tag matches packages/ui version
+        id: version
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          if [[ ! "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+            echo "Tag '$tag' is not a version tag like v1.1.0." >&2
+            exit 1
+          fi
+
+          tag_version="${tag#v}"
+          package_version="$(node -p "require('./packages/ui/package.json').version")"
+          if [[ "$tag_version" != "$package_version" ]]; then
+            echo "Tag $tag does not match packages/ui/package.json version $package_version." >&2
+            exit 1
+          fi
+
+          echo "version=$package_version" >> "$GITHUB_OUTPUT"
+          echo "Publishing vork-ui@$package_version from tag $tag."
+
+      - name: Skip when this version is already on npm
+        id: npm_check
+        run: |
+          set -euo pipefail
+          version="${{ steps.version.outputs.version }}"
+          set +e
+          output="$(npm view "vork-ui@${version}" version 2>&1)"
+          status=$?
+          set -e
+
+          if [[ $status -eq 0 ]]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "vork-ui@${version} is already published on npm (found ${output})."
+              echo "Skipping install, checks, and publish."
+            } | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          if grep -Eq 'E404|404 Not Found|No match found for version' <<<"$output"; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            echo "vork-ui@${version} is not on npm yet; continuing with release checks."
+            exit 0
+          fi
+
+          echo "Failed to query npm for vork-ui@${version}:" >&2
+          echo "$output" >&2
+          exit 1
+
+      - name: Install locked dependencies
+        if: steps.npm_check.outputs.skip != 'true'
+        run: |
+          npm install --global pnpm@10.33.3
+          pnpm install --frozen-lockfile
+
+      - name: Lint and formatting
+        if: steps.npm_check.outputs.skip != 'true'
+        run: |
+          pnpm lint
+          pnpm format:check
+
+      - name: Typecheck
+        if: steps.npm_check.outputs.skip != 'true'
+        run: pnpm typecheck
+
+      - name: Unit tests
+        if: steps.npm_check.outputs.skip != 'true'
+        run: pnpm test
+
+      - name: Build library and docs
+        if: steps.npm_check.outputs.skip != 'true'
+        run: pnpm build
+
+      - name: Publish packages/ui
+        if: steps.npm_check.outputs.skip != 'true'
+        working-directory: packages/ui
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_PROVENANCE: 'true'
+        run: |
+          set -euo pipefail
+          if [[ -z "${NODE_AUTH_TOKEN}" ]]; then
+            echo "Missing repository secret NPM_TOKEN." >&2
+            exit 1
+          fi
+          npm publish --access public --provenance
+          echo "Published vork-ui@${{ steps.version.outputs.version }} with npm provenance." >> "$GITHUB_STEP_SUMMARY"

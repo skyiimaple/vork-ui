@@ -4,6 +4,8 @@ Zero-dependency Vue 3 UI component library, Warm Studio × Obsidian dual-theme d
 
 Current version: **1.1.0**. See [CHANGELOG.md](./CHANGELOG.md).
 
+Publishing is automated from the monorepo: push a version tag such as `v1.1.0` after configuring the `NPM_TOKEN` repository secret. See the root [README](../../README.md#发布到-npm).
+
 ## Installation
 
 ```bash
