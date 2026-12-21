@@ -447,7 +447,7 @@ function enabledModelCount(provider: VAiProviderConfig) {
               <div class="vk-ai-settings__model-main">
                 <div class="vk-ai-settings__model-title">
                   <span>{{ model.label }}</span>
-                  <code>{{ model.id }}</code>
+                  <span class="vk-ai-settings__model-id">{{ model.id }}</span>
                 </div>
                 <p v-if="model.description" class="vk-ai-settings__model-desc">
                   {{ model.description }}

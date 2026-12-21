@@ -1293,7 +1293,7 @@
   color: var(--vk-text-primary);
 }
 
-.vk-ai-settings__model-title code {
+.vk-ai-settings__model-id {
   font-family: var(--vk-font-mono);
   font-size: 11px;
   font-weight: 500;
@@ -1329,22 +1329,26 @@
     border-bottom: 1px solid var(--vk-border);
   }
 
-  .vk-ai-settings__provider-list {
-    flex-direction: row;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-
-  .vk-ai-settings__provider {
-    min-width: 196px;
+  .vk-ai-settings__sidebar-head,
+  .vk-ai-settings__models-head,
+  .vk-ai-settings__detail-head {
+    flex-wrap: wrap;
   }
 
   .vk-ai-settings__draft {
     grid-template-columns: 1fr;
   }
 
-  .vk-ai-settings__detail-head,
   .vk-ai-settings__model {
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vk-ai-settings__model-actions {
+    justify-content: flex-end;
+  }
+
+  .vk-ai-settings__detail {
+    padding: 14px;
   }
 }
