@@ -41,6 +41,11 @@ describe('built-in zero-dependency SVG icon system', () => {
       'bot-message-square',
       'git-branch',
       'coins',
+      'bell',
+      'clipboard-list',
+      'save',
+      'smartphone',
+      'snowflake',
     ]) {
       expect(hasIcon(key)).toBe(true)
     }

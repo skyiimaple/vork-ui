@@ -46,6 +46,15 @@ export const STATIC_ICONS = {
     ['path', { d: 'M18 5v13' }],
     ['path', { d: 'M22 10v3' }],
   ],
+  bell: [
+    ['path', { d: 'M10.268 21a2 2 0 0 0 3.464 0' }],
+    [
+      'path',
+      {
+        d: 'M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326',
+      },
+    ],
+  ],
   binary: [
     ['rect', { x: '14', y: '14', width: '4', height: '6', rx: '2' }],
     ['rect', { x: '6', y: '4', width: '4', height: '6', rx: '2' }],
@@ -219,6 +228,14 @@ export const STATIC_ICONS = {
     ['circle', { cx: '12', cy: '12', r: '10' }],
     ['path', { d: 'm15 9-6 6' }],
     ['path', { d: 'm9 9 6 6' }],
+  ],
+  'clipboard-list': [
+    ['rect', { width: '8', height: '4', x: '8', y: '2', rx: '1', ry: '1' }],
+    ['path', { d: 'M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2' }],
+    ['path', { d: 'M12 11h4' }],
+    ['path', { d: 'M12 16h4' }],
+    ['path', { d: 'M8 11h.01' }],
+    ['path', { d: 'M8 16h.01' }],
   ],
   clock: [
     ['path', { d: 'M12 6v6l4 2' }],
@@ -882,6 +899,16 @@ export const STATIC_ICONS = {
     ['path', { d: 'M21 9H3' }],
     ['path', { d: 'M21 15H3' }],
   ],
+  save: [
+    [
+      'path',
+      {
+        d: 'M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z',
+      },
+    ],
+    ['path', { d: 'M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7' }],
+    ['path', { d: 'M7 3v4a1 1 0 0 0 1 1h7' }],
+  ],
   'scan-text': [
     ['path', { d: 'M3 7V5a2 2 0 0 1 2-2h2' }],
     ['path', { d: 'M17 3h2a2 2 0 0 1 2 2v2' }],
@@ -997,6 +1024,24 @@ export const STATIC_ICONS = {
     ['path', { d: 'M3 14h4' }],
     ['path', { d: 'M5 10V3' }],
     ['path', { d: 'M5 21v-7' }],
+  ],
+  smartphone: [
+    ['rect', { width: '14', height: '20', x: '5', y: '2', rx: '2', ry: '2' }],
+    ['path', { d: 'M12 18h.01' }],
+  ],
+  snowflake: [
+    ['path', { d: 'm10 20-1.25-2.5L6 18' }],
+    ['path', { d: 'M10 4 8.75 6.5 6 6' }],
+    ['path', { d: 'm14 20 1.25-2.5L18 18' }],
+    ['path', { d: 'm14 4 1.25 2.5L18 6' }],
+    ['path', { d: 'm17 21-3-6h-4' }],
+    ['path', { d: 'm17 3-3 6 1.5 3' }],
+    ['path', { d: 'M2 12h6.5L10 9' }],
+    ['path', { d: 'm20 10-1.5 2 1.5 2' }],
+    ['path', { d: 'M22 12h-6.5L14 15' }],
+    ['path', { d: 'm4 10 1.5 2L4 14' }],
+    ['path', { d: 'm7 21 3-6-1.5-3' }],
+    ['path', { d: 'm7 3 3 6h4' }],
   ],
   sparkles: [
     [

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- 新增 5 个内置 24×24 静态 SVG 图标：`bell`、`clipboard-list`、`save`、`smartphone`、`snowflake`。
+
 ## 1.1.0
 
 - 新增 `VAiModelSettings`：纯展示、受控的多供应商模型配置面板，支持启用 / 停用、新增 / 删除供应商与自定义模型。
