@@ -317,7 +317,19 @@
 }
 
 /* Buttons */
+@keyframes vk-btn-wave {
+  0% {
+    opacity: 0.42;
+    box-shadow: 0 0 0 0 var(--vk-btn-wave-color, var(--vk-border-strong));
+  }
+  100% {
+    opacity: 0;
+    box-shadow: 0 0 0 6px var(--vk-btn-wave-color, var(--vk-border-strong));
+  }
+}
+
 .vk-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -330,11 +342,37 @@
   cursor: pointer;
   white-space: nowrap;
   user-select: none;
+  --vk-btn-wave-color: var(--vk-border-strong);
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
     color 0.15s ease,
-    box-shadow 0.15s ease;
+    box-shadow 0.15s ease,
+    transform 0.12s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.vk-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.vk-btn--waving::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  animation: vk-btn-wave 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vk-btn:active:not(:disabled),
+  .vk-icon-btn:active:not(:disabled) {
+    transform: none;
+  }
+
+  .vk-btn--waving::after {
+    animation: none;
+  }
 }
 
 .vk-btn:focus-visible {
@@ -373,6 +411,7 @@
   background: var(--vk-accent);
   border-color: var(--vk-accent);
   color: #ffffff;
+  --vk-btn-wave-color: var(--vk-accent);
 }
 
 .vk-btn--primary:hover:not(:disabled) {
@@ -417,6 +456,7 @@
   background: var(--vk-danger);
   border-color: var(--vk-danger);
   color: #ffffff;
+  --vk-btn-wave-color: var(--vk-danger);
 }
 
 .vk-btn--danger:hover:not(:disabled) {
@@ -425,6 +465,10 @@
 
 .vk-icon-btn {
   padding: 0;
+}
+
+.vk-icon-btn:active:not(:disabled) {
+  transform: scale(0.93);
 }
 
 .vk-icon-btn--sm {
