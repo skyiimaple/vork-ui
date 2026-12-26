@@ -1,7 +1,16 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick, ref } from 'vue'
-import { VAppShell, VButton, VCheckbox, VInput, VSelect, VSwitch, VThemeToggle } from '../index'
+import {
+  VAppShell,
+  VButton,
+  VCheckbox,
+  VDatePicker,
+  VInput,
+  VSelect,
+  VSwitch,
+  VThemeToggle,
+} from '../index'
 
 describe('VAppShell crosshair collapse', () => {
   it('defaults to hidden collapseMode (224px <-> 0px) and supports Cmd/Ctrl+B', async () => {
@@ -146,5 +155,100 @@ describe('Basic form controls', () => {
 
     await wrapper.find('button[aria-label="切换到深色主题"]').trigger('click')
     expect(document.documentElement.getAttribute('data-theme')).toBe('dark')
+  })
+
+  it('VDatePicker opens calendar, respects min/max, switches views, selects datetime, and clears', async () => {
+    const dateVal = ref('2026-12-20')
+    const wrapper = mount({
+      components: { VDatePicker },
+      setup: () => ({ dateVal }),
+      template: '<v-date-picker v-model="dateVal" min="2026-12-10" max="2026-12-25" />',
+    })
+
+    const trigger = wrapper.find('.vk-datepicker__trigger')
+    expect(trigger.text()).toContain('2026-12-20')
+
+    await trigger.trigger('click')
+    await nextTick()
+    const panel = document.body.querySelector('.vk-datepicker__panel')
+    expect(panel).not.toBeNull()
+
+    const outOfRange = panel!.querySelector('[data-date="2026-12-09"]') as HTMLButtonElement
+    expect(outOfRange.disabled).toBe(true)
+
+    const validDay = panel!.querySelector('[data-date="2026-12-15"]') as HTMLButtonElement
+    expect(validDay.disabled).toBe(false)
+    validDay.click()
+    await nextTick()
+    expect(dateVal.value).toBe('2026-12-15')
+    expect(document.body.querySelector('.vk-datepicker__panel')).toBeNull()
+
+    // Reopen and switch days -> months -> years
+    await trigger.trigger('click')
+    await nextTick()
+    const titleBtn = document.body.querySelector('.vk-datepicker__title') as HTMLButtonElement
+    expect(titleBtn.textContent).toContain('2026 年 12 月')
+    titleBtn.click()
+    await nextTick()
+    expect(titleBtn.textContent).toContain('2026 年')
+    titleBtn.click()
+    await nextTick()
+    expect(titleBtn.textContent).toContain('2020 - 2029')
+
+    // Escape closes panel
+    await wrapper.find('.vk-datepicker').trigger('keydown', { key: 'Escape' })
+    await nextTick()
+    expect(document.body.querySelector('.vk-datepicker__panel')).toBeNull()
+
+    // Clear button resets value
+    const clearBtn = wrapper.find('[aria-label="清空日期"]')
+    await clearBtn.trigger('click')
+    expect(dateVal.value).toBe('')
+    wrapper.unmount()
+
+    // Datetime mode + time controls + today/confirm
+    const dtVal = ref('2026-12-26T09:15')
+    const dtWrapper = mount({
+      components: { VDatePicker },
+      setup: () => ({ dtVal }),
+      template: '<v-date-picker v-model="dtVal" mode="datetime" />',
+    })
+    await dtWrapper.find('.vk-datepicker__trigger').trigger('click')
+    await nextTick()
+    ;(document.body.querySelector('[aria-label="增加小时"]') as HTMLButtonElement).click()
+    await nextTick()
+    expect(dtVal.value).toBe('2026-12-26T10:15')
+    ;(document.body.querySelector('[aria-label="选择分钟"]') as HTMLButtonElement).click()
+    await nextTick()
+    const minGrid = document.body.querySelectorAll('.vk-datepicker__time-option')
+    expect(minGrid).toHaveLength(60)
+    ;(minGrid[30] as HTMLButtonElement).click()
+    await nextTick()
+    expect(dtVal.value).toBe('2026-12-26T10:30')
+    ;(document.body.querySelector('.vk-datepicker__confirm') as HTMLButtonElement).click()
+    await nextTick()
+    expect(document.body.querySelector('.vk-datepicker__panel')).toBeNull()
+    dtWrapper.unmount()
+  })
+
+  it('VInput delegates type="date" and type="datetime-local" to VDatePicker', async () => {
+    const d = ref('2026-12-26')
+    const dt = ref('2026-12-26T14:20')
+    const wrapper = mount({
+      components: { VInput },
+      setup: () => ({ d, dt }),
+      template: `
+        <div>
+          <v-input v-model="d" type="date" clearable />
+          <v-input v-model="dt" type="datetime-local" />
+        </div>
+      `,
+    })
+
+    const pickers = wrapper.findAll('.vk-datepicker')
+    expect(pickers).toHaveLength(2)
+    expect(pickers[0]!.text()).toContain('2026-12-26')
+    expect(pickers[1]!.text()).toContain('2026-12-26 14:20')
+    wrapper.unmount()
   })
 })

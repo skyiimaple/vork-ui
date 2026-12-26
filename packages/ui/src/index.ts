@@ -26,6 +26,13 @@ export {
   type AiStreamUsage,
   type UseAiStreamOptions,
 } from './composables/use-ai-stream'
+export {
+  useVirtualList,
+  type UseVirtualListOptions,
+  type UseVirtualListReturn,
+  type VirtualListItem,
+  type VirtualScrollAlign,
+} from './composables/use-virtual-list'
 
 export * from './icons/index'
 export * from './ai/index'
@@ -49,6 +56,8 @@ export { default as VTextarea } from './components/VTextarea.vue'
 export type { VTextareaProps } from './components/VTextarea.vue'
 export { default as VSelect } from './components/VSelect.vue'
 export type { SelectValue, VSelectOption, VSelectProps } from './components/VSelect.vue'
+export { default as VDatePicker } from './components/VDatePicker.vue'
+export type { DatePickerMode, VDatePickerProps } from './components/VDatePicker.vue'
 export { default as VCheckbox } from './components/VCheckbox.vue'
 export type { VCheckboxProps } from './components/VCheckbox.vue'
 export { default as VSwitch } from './components/VSwitch.vue'
@@ -88,9 +97,29 @@ export type {
   RowKeyValue,
   RowRecord,
   SortOrder,
+  TableDensity,
   VDataTableProps,
   VTableColumn,
+  VTableColumnSetting,
 } from './components/VDataTable.vue'
+export { default as VVirtualList } from './components/VVirtualList.vue'
+export type { VVirtualListProps } from './components/VVirtualList.vue'
+export { default as VLikeButton } from './components/VLikeButton.vue'
+export type {
+  LikeButtonSize,
+  LikeButtonVariant,
+  LikeIconType,
+  VLikeButtonProps,
+} from './components/VLikeButton.vue'
+export { default as VCommentSection } from './components/VCommentSection.vue'
+export type {
+  CommentSort,
+  VCommentItem,
+  VCommentSectionProps,
+  VCommentSubmitPayload,
+} from './components/VCommentSection.vue'
+export { default as VArticleNav } from './components/VArticleNav.vue'
+export type { VArticleNavItem, VArticleNavProps } from './components/VArticleNav.vue'
 export { default as VCodeBlock } from './components/VCodeBlock.vue'
 export type { VCodeBlockProps } from './components/VCodeBlock.vue'
 export { default as VEmptyState } from './components/VEmptyState.vue'

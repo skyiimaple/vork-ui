@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useAttrs } from 'vue'
 import VIcon from '../icons/VIcon.vue'
+import VDatePicker from './VDatePicker.vue'
 
 defineOptions({ inheritAttrs: false })
 
@@ -43,6 +44,7 @@ const emit = defineEmits<{
 
 const showPassword = ref(false)
 const inputRef = ref<HTMLInputElement | null>(null)
+const datePickerRef = ref<InstanceType<typeof VDatePicker> | null>(null)
 const attrs = useAttrs()
 
 const rootAttrs = computed(() => ({
@@ -54,6 +56,20 @@ const controlAttrs = computed(() => {
   const rest: Record<string, unknown> = {}
   for (const [key, val] of Object.entries(attrs)) {
     if (key !== 'class' && key !== 'style') {
+      rest[key] = val
+    }
+  }
+  return rest
+})
+
+const isDateInput = computed(() => props.type === 'date' || props.type === 'datetime-local')
+const dateMode = computed(() => (props.type === 'datetime-local' ? 'datetime' : 'date'))
+const dateMin = computed(() => (typeof attrs.min === 'string' ? attrs.min : undefined))
+const dateMax = computed(() => (typeof attrs.max === 'string' ? attrs.max : undefined))
+const dateControlAttrs = computed(() => {
+  const rest: Record<string, unknown> = {}
+  for (const [key, val] of Object.entries(controlAttrs.value)) {
+    if (key !== 'min' && key !== 'max') {
       rest[key] = val
     }
   }
@@ -80,13 +96,35 @@ function handleClear() {
 }
 
 defineExpose({
-  focus: () => inputRef.value?.focus(),
-  blur: () => inputRef.value?.blur(),
+  focus: () => (isDateInput.value ? datePickerRef.value?.focus() : inputRef.value?.focus()),
+  blur: () => (isDateInput.value ? datePickerRef.value?.blur() : inputRef.value?.blur()),
 })
 </script>
 
 <template>
+  <v-date-picker
+    v-if="isDateInput"
+    :id="id"
+    ref="datePickerRef"
+    v-bind="{ ...rootAttrs, ...dateControlAttrs }"
+    :model-value="String(modelValue ?? '')"
+    :mode="dateMode"
+    :placeholder="placeholder"
+    :size="size"
+    :disabled="disabled"
+    :readonly="readonly"
+    :clearable="clearable"
+    :invalid="invalid"
+    :min="dateMin"
+    :max="dateMax"
+    :name="name"
+    @update:model-value="emit('update:modelValue', $event)"
+    @clear="emit('clear')"
+    @focus="emit('focus', $event)"
+    @blur="emit('blur', $event)"
+  />
   <div
+    v-else
     v-bind="rootAttrs"
     class="vk-input-wrap"
     :class="[

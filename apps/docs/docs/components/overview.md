@@ -1,6 +1,6 @@
 # 组件总览
 
-`vork-ui` 共导出 **50 个 Vue 3 组件**（含 11 个 AI 专属组件）与 **4 个组合式函数**，按职责分为以下 7 类。
+`vork-ui` 共导出 **55 个 Vue 3 组件**（含 11 个 AI 专属组件）与 **5 个组合式函数**，按职责分为以下 7 类。
 
 ## 布局与壳层 (3)
 
@@ -17,7 +17,7 @@
 | `VIcon`      | 统一静态 SVG 与动效 SVG 渲染入口（139+ 内置图标）       | [查看详情](/icons/)                          |
 | `VMotionSvg` | 动效 SVG 安全容器，支持远程加载、白名单消毒与作用域隔离 | [查看详情](/icons/#vmotionsvg-动效-svg-容器) |
 
-## 基础与表单 (9)
+## 基础与表单 (10)
 
 | 组件            | 说明                                               | 文档                                  |
 | --------------- | -------------------------------------------------- | ------------------------------------- |
@@ -26,6 +26,7 @@
 | `VInput`        | 单行文本输入框，支持前后缀图标、一键清空与等宽字体 | [查看详情](/components/input)         |
 | `VTextarea`     | 多行文本域，支持字符计数与等宽模式                 | [查看详情](/components/input)         |
 | `VSelect`       | 自定义下拉选择器，支持选项描述与关键词搜索         | [查看详情](/components/select)        |
+| `VDatePicker`   | 自定义日期与日期时间选择器，支持三级视图与范围限制 | [查看详情](/components/date-picker)   |
 | `VCheckbox`     | 支持 `indeterminate` 半选态与描述文案的复选框      | [查看详情](/components/selection)     |
 | `VSwitch`       | 双尺寸滑动开关控件                                 | [查看详情](/components/selection)     |
 | `VFormField`    | 表单项包装器（标签、必填标记、提示文案与错误提示） | [查看详情](/components/form-field)    |
@@ -43,7 +44,7 @@
 | `VPagination`  | 页码跳转与每页条数切换分页器                      | [查看详情](/components/pagination)   |
 | `VTree`        | 支持展开/折叠、节点选择与自定义节点插槽的树形控件 | [查看详情](/components/tree)         |
 
-## 数据展示 (10)
+## 数据展示 (14)
 
 | 组件           | 说明                                               | 文档                                      |
 | -------------- | -------------------------------------------------- | ----------------------------------------- |
@@ -51,7 +52,11 @@
 | `VStatCard`    | 指标统计卡（主数值、增量徽标、图标与说明）         | [查看详情](/components/card)              |
 | `VBadge`       | 7 种语义色调与圆点脉冲徽标                         | [查看详情](/components/badge-tag)         |
 | `VTag`         | 可选中、可关闭、带图标的标签                       | [查看详情](/components/badge-tag)         |
-| `VDataTable`   | 支持排序、多选、自定义单元格插槽与加载态的数据表格 | [查看详情](/components/data-table)        |
+| `VDataTable`   | 支持排序、多选、虚拟滚动、列设置与自定义插槽的表格 | [查看详情](/components/data-table)        |
+| `VVirtualList` | 基于 `useVirtualList` 的定高/动态行高虚拟列表      | [查看详情](/components/virtual-list)      |
+| `VLikeButton`     | 支持心形/拇指、动效与千分位简写的点赞按钮          | [查看详情](/components/blog-engagement)   |
+| `VCommentSection` | 博客评论与楼中楼回复区（支持点赞、排序、删除）     | [查看详情](/components/blog-engagement)   |
+| `VArticleNav`     | 上一篇/下一篇文章切换卡片（路由无关、支持插槽）    | [查看详情](/components/blog-engagement)   |
 | `VProgressBar` | 支持预警/危险阈值自动变色的进度条                  | [查看详情](/components/progress-skeleton) |
 | `VSkeleton`    | `text` / `rect` / `circle` 骨架屏占位              | [查看详情](/components/progress-skeleton) |
 | `VCodeBlock`   | 带标题栏与一键复制功能的代码展示块                 | [查看详情](/components/code-text)         |

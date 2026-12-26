@@ -149,6 +149,107 @@ describe('Data display, tree, and text clamp', () => {
     expect(selected.value).toEqual([1, 2])
   })
 
+  it('VDataTable supports density, maxHeight scrollable sticky header, and column wrap/ellipsis', () => {
+    const wrapper = mount(VDataTable, {
+      props: {
+        density: 'compact',
+        maxHeight: '280px',
+        columns: [
+          { key: 'title', label: '标题', ellipsis: true, minWidth: '180px' },
+          { key: 'desc', label: '描述', wrap: true },
+        ],
+        rows: [{ id: 1, title: '长标题内容', desc: '可换行描述' }],
+      },
+    })
+
+    const wrap = wrapper.find('.vk-table-wrap')
+    expect(wrap.classes()).toContain('vk-table-wrap--scrollable')
+    expect(wrap.classes()).toContain('vk-table-wrap--sticky')
+    expect(wrap.attributes('style')).toContain('max-height: 280px')
+
+    expect(wrapper.find('.vk-table').classes()).toContain('vk-table--compact')
+    const tds = wrapper.findAll('tbody td')
+    expect(tds[0]!.classes()).toContain('vk-table__cell--ellipsis')
+    expect(tds[0]!.attributes('style')).toContain('min-width: 180px')
+    expect(tds[1]!.classes()).toContain('vk-table__cell--wrap')
+  })
+
+  it('VDataTable supports column settings, reordering, localStorage persistence, and footer slot', async () => {
+    const key = 'vk-test-table-cols'
+    window.localStorage.removeItem(key)
+
+    const columns = [
+      { key: 'name', label: '名称', hideable: false },
+      { key: 'protocol', label: '协议' },
+      { key: 'status', label: '状态' },
+    ]
+    const rows = [{ id: 1, name: 'DeepSeek', protocol: 'openai', status: 'ok' }]
+
+    const wrapper = mount(VDataTable, {
+      props: { columns, rows, columnSettings: true, storageKey: key },
+      slots: { footer: '<span class="footer-meta">共 1 条</span>' },
+    })
+
+    expect(wrapper.find('.vk-table__footer .footer-meta').text()).toBe('共 1 条')
+
+    // Open column settings panel
+    await wrapper.find('.vk-table__settings-btn').trigger('click')
+    await nextTick()
+    const panel = document.body.querySelector('.vk-table__settings-panel')
+    expect(panel).not.toBeNull()
+
+    // Non-hideable column checkbox is disabled
+    const checkboxes = panel!.querySelectorAll('input[type="checkbox"]')
+    expect((checkboxes[0] as HTMLInputElement).disabled).toBe(true)
+
+    // Hide "protocol" column
+    ;(checkboxes[1] as HTMLInputElement).click()
+    await nextTick()
+    expect(wrapper.findAll('thead th').map((th) => th.text())).toEqual(['名称', '状态'])
+    const savedRaw = window.localStorage.getItem(key)
+    expect(savedRaw).not.toBeNull()
+    expect(JSON.parse(savedRaw!).columns).toEqual([
+      { key: 'name', visible: true },
+      { key: 'protocol', visible: false },
+      { key: 'status', visible: true },
+    ])
+
+    // Reorder: move "status" up above "protocol"
+    ;(panel!.querySelector('button[aria-label="上移 状态"]') as HTMLButtonElement).click()
+    await nextTick()
+    expect(JSON.parse(window.localStorage.getItem(key)!).columns).toEqual([
+      { key: 'name', visible: true },
+      { key: 'status', visible: true },
+      { key: 'protocol', visible: false },
+    ])
+    wrapper.unmount()
+
+    // Fresh mount restores settings and reconciles newly added column
+    const remount = mount(VDataTable, {
+      props: {
+        columns: [...columns, { key: 'region', label: '区域' }],
+        rows: [{ id: 1, name: 'DeepSeek', protocol: 'openai', status: 'ok', region: 'sh' }],
+        columnSettings: true,
+        storageKey: key,
+      },
+    })
+    expect(remount.findAll('thead th').map((th) => th.text())).toEqual(['名称', '状态', '区域'])
+
+    // Reset clears localStorage and restores defaults
+    await remount.find('.vk-table__settings-btn').trigger('click')
+    await nextTick()
+    ;(document.body.querySelector('.vk-table__settings-reset') as HTMLButtonElement).click()
+    await nextTick()
+    expect(remount.findAll('thead th').map((th) => th.text())).toEqual([
+      '名称',
+      '协议',
+      '状态',
+      '区域',
+    ])
+    expect(window.localStorage.getItem(key)).toBeNull()
+    remount.unmount()
+  })
+
   it('VCodeBlock toggles copied state and VTree expands & selects nodes', async () => {
     const codeWrapper = mount(VCodeBlock, { props: { code: 'const x = 1', language: 'ts' } })
     await codeWrapper.find('button[aria-label="复制代码"]').trigger('click')
