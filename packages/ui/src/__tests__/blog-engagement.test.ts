@@ -1,12 +1,7 @@
 import { mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import {
-  VArticleNav,
-  VCommentSection,
-  VLikeButton,
-  type VCommentItem,
-} from '../index'
+import { VArticleNav, VCommentSection, VLikeButton, type VCommentItem } from '../index'
 
 describe('VLikeButton', () => {
   it('toggles liked state, emits updated count, formats thousands, and respects disabled', async () => {
@@ -77,9 +72,7 @@ describe('VCommentSection', () => {
     const rootTextarea = wrapper.find('.vk-comments__composer textarea')
     await rootTextarea.setValue('很棒的文章！')
     await wrapper.find('.vk-comments__composer .vk-btn--primary').trigger('click')
-    expect(wrapper.emitted('submit')?.[0]).toEqual([
-      { content: '很棒的文章！', author: '访客' },
-    ])
+    expect(wrapper.emitted('submit')?.[0]).toEqual([{ content: '很棒的文章！', author: '访客' }])
 
     // Inline reply submit
     await wrapper.find('.vk-comment__action').trigger('click')

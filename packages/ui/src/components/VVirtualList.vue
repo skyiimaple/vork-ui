@@ -53,8 +53,10 @@ const {
 })
 
 defineExpose({
-  scrollToIndex: (index: number, options?: { align?: VirtualScrollAlign; behavior?: ScrollBehavior }) =>
-    scrollToIndex(index, options),
+  scrollToIndex: (
+    index: number,
+    options?: { align?: VirtualScrollAlign; behavior?: ScrollBehavior },
+  ) => scrollToIndex(index, options),
   scrollToOffset,
   invalidateHeights,
 })

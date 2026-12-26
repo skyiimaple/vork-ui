@@ -56,10 +56,7 @@ function jumpTo(index: number, align: 'start' | 'center' | 'end' = 'start') {
       :dynamic="mode === 'dynamic'"
     >
       <template #default="{ item }">
-        <div
-          class="vl-demo__row"
-          :class="{ 'vl-demo__row--dynamic': mode === 'dynamic' }"
-        >
+        <div class="vl-demo__row" :class="{ 'vl-demo__row--dynamic': mode === 'dynamic' }">
           <div class="vl-demo__head">
             <span class="vl-demo__title">{{ (item as DemoRow).title }}</span>
             <v-badge :tone="(item as DemoRow).level" dot>

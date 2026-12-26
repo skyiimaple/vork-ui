@@ -271,7 +271,10 @@ const dayCells = computed<DayCell[]>(() => {
       outside: true,
       isToday: prevYear === today.year && prevMonth === today.month && day === today.day,
       isSelected: Boolean(
-        selected && selected.year === prevYear && selected.month === prevMonth && selected.day === day,
+        selected &&
+        selected.year === prevYear &&
+        selected.month === prevMonth &&
+        selected.day === day,
       ),
       disabled: isDayDisabled(prevYear, prevMonth, day),
     })
@@ -303,9 +306,9 @@ const dayCells = computed<DayCell[]>(() => {
       isToday: nextYear === today.year && nextMonth === today.month && nextDay === today.day,
       isSelected: Boolean(
         selected &&
-          selected.year === nextYear &&
-          selected.month === nextMonth &&
-          selected.day === nextDay,
+        selected.year === nextYear &&
+        selected.month === nextMonth &&
+        selected.day === nextDay,
       ),
       disabled: isDayDisabled(nextYear, nextMonth, nextDay),
     })

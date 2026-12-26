@@ -466,127 +466,127 @@ defineExpose({
         }"
         :style="effectiveMaxHeight ? { maxHeight: effectiveMaxHeight } : undefined"
       >
-      <table class="vk-table" :class="`vk-table--${density}`">
-        <thead>
-          <tr>
-            <th v-if="selectable" class="vk-table__cell--check">
-              <v-checkbox
-                :model-value="allSelected"
-                :indeterminate="someSelected"
-                @update:model-value="toggleAll"
-              />
-            </th>
-            <th
-              v-for="col in visibleColumns"
-              :key="col.key"
-              :style="{
-                width: col.width,
-                minWidth: col.minWidth,
-                textAlign: col.align ?? 'left',
-              }"
-            >
-              <button
-                v-if="col.sortable"
-                type="button"
-                class="vk-table__sort"
-                @click="handleSort(col)"
-              >
-                <span>{{ col.label }}</span>
-                <v-icon
-                  :name="
-                    sortKey === col.key
-                      ? sortOrder === 'asc'
-                        ? 'arrow-up'
-                        : 'arrow-down'
-                      : 'arrow-up-down'
-                  "
-                  :size="13"
+        <table class="vk-table" :class="`vk-table--${density}`">
+          <thead>
+            <tr>
+              <th v-if="selectable" class="vk-table__cell--check">
+                <v-checkbox
+                  :model-value="allSelected"
+                  :indeterminate="someSelected"
+                  @update:model-value="toggleAll"
                 />
-              </button>
-              <span v-else>{{ col.label }}</span>
-            </th>
-            <th v-if="$slots.actions" class="vk-table__cell--actions">操作</th>
-          </tr>
-        </thead>
-        <tbody v-if="loading">
-          <tr v-for="n in 4" :key="n" class="vk-table__row--state">
-            <td class="vk-table__cell--loading" :colspan="effectiveColspan">
-              <v-skeleton variant="text" :lines="1" />
-            </td>
-          </tr>
-        </tbody>
-        <tbody v-else-if="rows.length">
-          <tr
-            v-if="isVirtualActive && topPadding > 0"
-            class="vk-table__row--spacer"
-            aria-hidden="true"
-          >
-            <td :colspan="effectiveColspan" :style="{ height: `${topPadding}px` }" />
-          </tr>
-          <tr
-            v-for="entry in renderedRows"
-            :key="String(entry.key)"
-            :ref="
-              isVirtualActive && dynamicRowHeight
-                ? (el) => measureItem(entry.index, el as Element | null)
-                : undefined
-            "
-            :style="
-              isVirtualActive && !dynamicRowHeight
-                ? { height: `${effectiveRowHeight}px` }
-                : undefined
-            "
-          >
-            <td v-if="selectable" class="vk-table__cell--check">
-              <v-checkbox
-                :model-value="selectedKeys.includes(entry.key)"
-                @update:model-value="(val) => toggleRow(entry.key, val)"
-              />
-            </td>
-            <td
-              v-for="col in visibleColumns"
-              :key="col.key"
-              :class="{
-                'vk-table__cell--wrap': col.wrap,
-                'vk-table__cell--ellipsis': col.ellipsis,
-              }"
-              :style="{
-                width: col.width,
-                minWidth: col.minWidth,
-                textAlign: col.align ?? 'left',
-              }"
-            >
-              <slot
-                :name="`cell-${col.key}`"
-                :row="entry.item"
-                :value="entry.item[col.key]"
-                :index="entry.index"
+              </th>
+              <th
+                v-for="col in visibleColumns"
+                :key="col.key"
+                :style="{
+                  width: col.width,
+                  minWidth: col.minWidth,
+                  textAlign: col.align ?? 'left',
+                }"
               >
-                {{ entry.item[col.key] ?? '' }}
-              </slot>
-            </td>
-            <td v-if="$slots.actions" class="vk-table__cell--actions">
-              <slot name="actions" :row="entry.item" :index="entry.index" />
-            </td>
-          </tr>
-          <tr
-            v-if="isVirtualActive && bottomPadding > 0"
-            class="vk-table__row--spacer"
-            aria-hidden="true"
-          >
-            <td :colspan="effectiveColspan" :style="{ height: `${bottomPadding}px` }" />
-          </tr>
-        </tbody>
-        <tbody v-else>
-          <tr class="vk-table__row--state">
-            <td class="vk-table__cell--empty" :colspan="effectiveColspan">
-              <slot name="empty">
-                <v-empty-state :title="emptyText" />
-              </slot>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+                <button
+                  v-if="col.sortable"
+                  type="button"
+                  class="vk-table__sort"
+                  @click="handleSort(col)"
+                >
+                  <span>{{ col.label }}</span>
+                  <v-icon
+                    :name="
+                      sortKey === col.key
+                        ? sortOrder === 'asc'
+                          ? 'arrow-up'
+                          : 'arrow-down'
+                        : 'arrow-up-down'
+                    "
+                    :size="13"
+                  />
+                </button>
+                <span v-else>{{ col.label }}</span>
+              </th>
+              <th v-if="$slots.actions" class="vk-table__cell--actions">操作</th>
+            </tr>
+          </thead>
+          <tbody v-if="loading">
+            <tr v-for="n in 4" :key="n" class="vk-table__row--state">
+              <td class="vk-table__cell--loading" :colspan="effectiveColspan">
+                <v-skeleton variant="text" :lines="1" />
+              </td>
+            </tr>
+          </tbody>
+          <tbody v-else-if="rows.length">
+            <tr
+              v-if="isVirtualActive && topPadding > 0"
+              class="vk-table__row--spacer"
+              aria-hidden="true"
+            >
+              <td :colspan="effectiveColspan" :style="{ height: `${topPadding}px` }" />
+            </tr>
+            <tr
+              v-for="entry in renderedRows"
+              :key="String(entry.key)"
+              :ref="
+                isVirtualActive && dynamicRowHeight
+                  ? (el) => measureItem(entry.index, el as Element | null)
+                  : undefined
+              "
+              :style="
+                isVirtualActive && !dynamicRowHeight
+                  ? { height: `${effectiveRowHeight}px` }
+                  : undefined
+              "
+            >
+              <td v-if="selectable" class="vk-table__cell--check">
+                <v-checkbox
+                  :model-value="selectedKeys.includes(entry.key)"
+                  @update:model-value="(val) => toggleRow(entry.key, val)"
+                />
+              </td>
+              <td
+                v-for="col in visibleColumns"
+                :key="col.key"
+                :class="{
+                  'vk-table__cell--wrap': col.wrap,
+                  'vk-table__cell--ellipsis': col.ellipsis,
+                }"
+                :style="{
+                  width: col.width,
+                  minWidth: col.minWidth,
+                  textAlign: col.align ?? 'left',
+                }"
+              >
+                <slot
+                  :name="`cell-${col.key}`"
+                  :row="entry.item"
+                  :value="entry.item[col.key]"
+                  :index="entry.index"
+                >
+                  {{ entry.item[col.key] ?? '' }}
+                </slot>
+              </td>
+              <td v-if="$slots.actions" class="vk-table__cell--actions">
+                <slot name="actions" :row="entry.item" :index="entry.index" />
+              </td>
+            </tr>
+            <tr
+              v-if="isVirtualActive && bottomPadding > 0"
+              class="vk-table__row--spacer"
+              aria-hidden="true"
+            >
+              <td :colspan="effectiveColspan" :style="{ height: `${bottomPadding}px` }" />
+            </tr>
+          </tbody>
+          <tbody v-else>
+            <tr class="vk-table__row--state">
+              <td class="vk-table__cell--empty" :colspan="effectiveColspan">
+                <slot name="empty">
+                  <v-empty-state :title="emptyText" />
+                </slot>
+              </td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -610,11 +610,7 @@ defineExpose({
               {{ columnSettingsLabel }}
               <span class="vk-table__settings-count">{{ visibleCount }}/{{ columns.length }}</span>
             </span>
-            <button
-              type="button"
-              class="vk-table__settings-reset"
-              @click="resetColumnSettings"
-            >
+            <button type="button" class="vk-table__settings-reset" @click="resetColumnSettings">
               <v-icon name="rotate-ccw" :size="12" />
               <span>恢复默认</span>
             </button>
@@ -628,9 +624,7 @@ defineExpose({
               <v-checkbox
                 :model-value="entry.visible"
                 :label="entry.column.label"
-                :disabled="
-                  entry.column.hideable === false || (entry.visible && visibleCount <= 1)
-                "
+                :disabled="entry.column.hideable === false || (entry.visible && visibleCount <= 1)"
                 @update:model-value="(val) => toggleColumnVisible(entry.column.key, val)"
               />
               <div class="vk-table__settings-moves">

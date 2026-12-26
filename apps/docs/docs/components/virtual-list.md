@@ -35,16 +35,16 @@ const items = Array.from({ length: 10000 }, (_, i) => ({ id: i + 1, text: `第 $
 
 ## Props
 
-| 属性         | 类型                                                      | 默认值       | 说明                                       |
-| ------------ | --------------------------------------------------------- | ------------ | ------------------------------------------ |
-| `items`      | `readonly unknown[]`                                      | **必填**     | 数据源数组                                 |
-| `height`     | `string`                                                  | `'360px'`    | 列表滚动容器高度                           |
-| `itemHeight` | `number`                                                  | `44`         | 定高模式下为精确行高；动态模式下为估算高度 |
-| `overscan`   | `number`                                                  | `6`          | 视口上下额外渲染的缓冲条数                 |
-| `dynamic`    | `boolean`                                                 | `false`      | 是否开启动态行高测量与前缀和定位           |
-| `itemKey`    | `string \| ((item: unknown, index: number) => string \| number)` | `'id'` | 唯一键字段名或提取函数                     |
-| `emptyText`  | `string`                                                  | `'暂无数据'` | 空数据提示文案                             |
-| `bordered`   | `boolean`                                                 | `true`       | 是否显示外边框与圆角                       |
+| 属性         | 类型                                                             | 默认值       | 说明                                       |
+| ------------ | ---------------------------------------------------------------- | ------------ | ------------------------------------------ |
+| `items`      | `readonly unknown[]`                                             | **必填**     | 数据源数组                                 |
+| `height`     | `string`                                                         | `'360px'`    | 列表滚动容器高度                           |
+| `itemHeight` | `number`                                                         | `44`         | 定高模式下为精确行高；动态模式下为估算高度 |
+| `overscan`   | `number`                                                         | `6`          | 视口上下额外渲染的缓冲条数                 |
+| `dynamic`    | `boolean`                                                        | `false`      | 是否开启动态行高测量与前缀和定位           |
+| `itemKey`    | `string \| ((item: unknown, index: number) => string \| number)` | `'id'`       | 唯一键字段名或提取函数                     |
+| `emptyText`  | `string`                                                         | `'暂无数据'` | 空数据提示文案                             |
+| `bordered`   | `boolean`                                                        | `true`       | 是否显示外边框与圆角                       |
 
 ## Slots
 

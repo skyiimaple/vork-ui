@@ -40,7 +40,10 @@ export interface UseVirtualListReturn<T> {
   containerHeight: Ref<number>
   measureItem: (index: number, el: Element | null) => void
   invalidateHeights: () => void
-  scrollToIndex: (index: number, options?: { align?: VirtualScrollAlign; behavior?: ScrollBehavior }) => void
+  scrollToIndex: (
+    index: number,
+    options?: { align?: VirtualScrollAlign; behavior?: ScrollBehavior },
+  ) => void
   scrollToOffset: (offset: number, behavior?: ScrollBehavior) => void
 }
 

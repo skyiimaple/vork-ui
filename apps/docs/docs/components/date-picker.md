@@ -35,20 +35,20 @@ const dateTime = ref('2026-12-26T15:30')
 
 ## Props
 
-| 属性          | 类型                   | 默认值                      | 说明                                              |
-| ------------- | ---------------------- | --------------------------- | ------------------------------------------------- |
-| `modelValue`  | `string \| null`       | `''`                        | 绑定值（`YYYY-MM-DD` 或 `YYYY-MM-DDTHH:mm`）      |
-| `mode`        | `'date' \| 'datetime'` | `'date'`                    | 选择模式                                          |
-| `placeholder` | `string`               | `'选择日期' / '选择日期时间'` | 占位文案                                          |
-| `size`        | `'sm' \| 'md' \| 'lg'` | `'md'`                      | 触发器高度尺寸                                    |
-| `disabled`    | `boolean`              | `false`                     | 是否禁用                                          |
-| `readonly`    | `boolean`              | `false`                     | 是否只读                                          |
-| `clearable`   | `boolean`              | `true`                      | 是否显示清空按钮                                  |
-| `invalid`     | `boolean`              | `false`                     | 校验错误状态                                      |
-| `min`         | `string`               | —                           | 可选最小日期（如 `'2026-01-01'`）                 |
-| `max`         | `string`               | —                           | 可选最大日期（如 `'2026-12-31'`）                 |
-| `id`          | `string`               | —                           | 触发按钮 `id`（可配合 `VFormField` 的 `forId`）   |
-| `name`        | `string`               | —                           | 原生表单提交字段名（通过隐藏 `<input>` 同步值）   |
+| 属性          | 类型                   | 默认值                        | 说明                                            |
+| ------------- | ---------------------- | ----------------------------- | ----------------------------------------------- |
+| `modelValue`  | `string \| null`       | `''`                          | 绑定值（`YYYY-MM-DD` 或 `YYYY-MM-DDTHH:mm`）    |
+| `mode`        | `'date' \| 'datetime'` | `'date'`                      | 选择模式                                        |
+| `placeholder` | `string`               | `'选择日期' / '选择日期时间'` | 占位文案                                        |
+| `size`        | `'sm' \| 'md' \| 'lg'` | `'md'`                        | 触发器高度尺寸                                  |
+| `disabled`    | `boolean`              | `false`                       | 是否禁用                                        |
+| `readonly`    | `boolean`              | `false`                       | 是否只读                                        |
+| `clearable`   | `boolean`              | `true`                        | 是否显示清空按钮                                |
+| `invalid`     | `boolean`              | `false`                       | 校验错误状态                                    |
+| `min`         | `string`               | —                             | 可选最小日期（如 `'2026-01-01'`）               |
+| `max`         | `string`               | —                             | 可选最大日期（如 `'2026-12-31'`）               |
+| `id`          | `string`               | —                             | 触发按钮 `id`（可配合 `VFormField` 的 `forId`） |
+| `name`        | `string`               | —                             | 原生表单提交字段名（通过隐藏 `<input>` 同步值） |
 
 ## Events
 

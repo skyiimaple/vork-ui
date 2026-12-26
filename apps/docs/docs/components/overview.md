@@ -46,22 +46,22 @@
 
 ## 数据展示 (14)
 
-| 组件           | 说明                                               | 文档                                      |
-| -------------- | -------------------------------------------------- | ----------------------------------------- |
-| `VCard`        | 基础卡片容器（标题、副标题、操作区与底部栏）       | [查看详情](/components/card)              |
-| `VStatCard`    | 指标统计卡（主数值、增量徽标、图标与说明）         | [查看详情](/components/card)              |
-| `VBadge`       | 7 种语义色调与圆点脉冲徽标                         | [查看详情](/components/badge-tag)         |
-| `VTag`         | 可选中、可关闭、带图标的标签                       | [查看详情](/components/badge-tag)         |
-| `VDataTable`   | 支持排序、多选、虚拟滚动、列设置与自定义插槽的表格 | [查看详情](/components/data-table)        |
-| `VVirtualList` | 基于 `useVirtualList` 的定高/动态行高虚拟列表      | [查看详情](/components/virtual-list)      |
+| 组件              | 说明                                               | 文档                                      |
+| ----------------- | -------------------------------------------------- | ----------------------------------------- |
+| `VCard`           | 基础卡片容器（标题、副标题、操作区与底部栏）       | [查看详情](/components/card)              |
+| `VStatCard`       | 指标统计卡（主数值、增量徽标、图标与说明）         | [查看详情](/components/card)              |
+| `VBadge`          | 7 种语义色调与圆点脉冲徽标                         | [查看详情](/components/badge-tag)         |
+| `VTag`            | 可选中、可关闭、带图标的标签                       | [查看详情](/components/badge-tag)         |
+| `VDataTable`      | 支持排序、多选、虚拟滚动、列设置与自定义插槽的表格 | [查看详情](/components/data-table)        |
+| `VVirtualList`    | 基于 `useVirtualList` 的定高/动态行高虚拟列表      | [查看详情](/components/virtual-list)      |
 | `VLikeButton`     | 支持心形/拇指、动效与千分位简写的点赞按钮          | [查看详情](/components/blog-engagement)   |
 | `VCommentSection` | 博客评论与楼中楼回复区（支持点赞、排序、删除）     | [查看详情](/components/blog-engagement)   |
 | `VArticleNav`     | 上一篇/下一篇文章切换卡片（路由无关、支持插槽）    | [查看详情](/components/blog-engagement)   |
-| `VProgressBar` | 支持预警/危险阈值自动变色的进度条                  | [查看详情](/components/progress-skeleton) |
-| `VSkeleton`    | `text` / `rect` / `circle` 骨架屏占位              | [查看详情](/components/progress-skeleton) |
-| `VCodeBlock`   | 带标题栏与一键复制功能的代码展示块                 | [查看详情](/components/code-text)         |
-| `VTextClamp`   | 多行文本折叠、内联/渐隐/浮层展开与复制             | [查看详情](/components/code-text)         |
-| `VEmptyState`  | 空状态插画、文案与动作引导区                       | [查看详情](/components/empty-state)       |
+| `VProgressBar`    | 支持预警/危险阈值自动变色的进度条                  | [查看详情](/components/progress-skeleton) |
+| `VSkeleton`       | `text` / `rect` / `circle` 骨架屏占位              | [查看详情](/components/progress-skeleton) |
+| `VCodeBlock`      | 带标题栏与一键复制功能的代码展示块                 | [查看详情](/components/code-text)         |
+| `VTextClamp`      | 多行文本折叠、内联/渐隐/浮层展开与复制             | [查看详情](/components/code-text)         |
+| `VEmptyState`     | 空状态插画、文案与动作引导区                       | [查看详情](/components/empty-state)       |
 
 ## 浮层与反馈 (8)
 
