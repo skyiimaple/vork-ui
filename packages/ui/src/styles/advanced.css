@@ -977,12 +977,12 @@
 }
 
 .vk-table-stage .vk-table th.vk-table__cell--actions {
-  text-align: right;
+  text-align: left;
   white-space: nowrap;
 }
 
 .vk-table-stage .vk-table td.vk-table__cell--actions {
-  text-align: right;
+  text-align: left;
   white-space: nowrap;
   padding-top: 4px;
   padding-bottom: 4px;

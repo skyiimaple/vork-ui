@@ -41,6 +41,7 @@ export interface VDataTableProps {
   fixedSelection?: boolean
   fixedActions?: boolean
   actionsWidth?: string
+  actionsAlign?: 'left' | 'center' | 'right'
   virtual?: boolean
   rowHeight?: number
   overscan?: number
@@ -67,6 +68,7 @@ const props = withDefaults(defineProps<VDataTableProps>(), {
   fixedSelection: undefined,
   fixedActions: undefined,
   actionsWidth: '96px',
+  actionsAlign: 'left',
   virtual: false,
   overscan: 6,
   dynamicRowHeight: false,
@@ -842,7 +844,10 @@ defineExpose({
                 data-fixed-key="__actions__"
                 class="vk-table__cell--actions"
                 :class="getActionsFixedClasses()"
-                :style="isActionsFixed ? { right: '0px' } : undefined"
+                :style="{
+                  right: isActionsFixed ? '0px' : undefined,
+                  textAlign: actionsAlign,
+                }"
               >
                 操作
               </th>
@@ -937,7 +942,10 @@ defineExpose({
                 v-if="$slots.actions"
                 class="vk-table__cell--actions"
                 :class="getActionsFixedClasses()"
-                :style="isActionsFixed ? { right: '0px' } : undefined"
+                :style="{
+                  right: isActionsFixed ? '0px' : undefined,
+                  textAlign: actionsAlign,
+                }"
               >
                 <slot name="actions" :row="entry.item" :index="entry.index" />
               </td>

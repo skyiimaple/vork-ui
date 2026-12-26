@@ -49,6 +49,7 @@ import DataTableDemo from '../.vitepress/demos/DataTableDemo.vue'
 | `fixedSelection`      | `boolean`                                                    | 自动判断     | 复选框列是否固定在左侧（存在 `fixed: 'left'` 列时默认自动开启）           |
 | `fixedActions`        | `boolean`                                                    | 自动判断     | 操作列是否固定在右侧（存在 `fixed: 'right'` 列时默认自动开启）            |
 | `actionsWidth`        | `string`                                                     | `'96px'`     | 右侧「操作」列宽度（用于表头/表体分离对齐）                               |
+| `actionsAlign`        | `'left' \| 'center' \| 'right'`                              | `'left'`     | 右侧「操作」列对齐方式                                                    |
 | `virtual`             | `boolean`                                                    | `false`      | 开启纵向虚拟滚动（复用 `useVirtualList`）                                 |
 | `rowHeight`           | `number`                                                     | 按密度自动   | 定高或动态行高初始估算值（`compact: 34 / default: 40 / comfortable: 48`） |
 | `overscan`            | `number`                                                     | `6`          | 虚拟滚动上下额外缓冲行数                                                  |
