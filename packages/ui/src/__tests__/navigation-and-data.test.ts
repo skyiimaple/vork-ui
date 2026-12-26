@@ -199,7 +199,7 @@ describe('Data display, tree, and text clamp', () => {
     expect(panel).not.toBeNull()
 
     // Non-hideable column checkbox is disabled
-    const checkboxes = panel!.querySelectorAll('input[type="checkbox"]')
+    const checkboxes = panel!.querySelectorAll('.vk-table__settings-list input[type="checkbox"]')
     expect((checkboxes[0] as HTMLInputElement).disabled).toBe(true)
 
     // Hide "protocol" column
@@ -213,6 +213,20 @@ describe('Data display, tree, and text clamp', () => {
       { key: 'protocol', visible: false },
       { key: 'status', visible: true },
     ])
+
+    // Select-all checkbox restores all columns, unchecking hides all hideable columns
+    const selectAllCb = panel!.querySelector(
+      '.vk-table__settings-header input[type="checkbox"]',
+    ) as HTMLInputElement
+    selectAllCb.click()
+    await nextTick()
+    expect(wrapper.findAll('thead th').map((th) => th.text())).toEqual(['名称', '协议', '状态'])
+    selectAllCb.click()
+    await nextTick()
+    expect(wrapper.findAll('thead th').map((th) => th.text())).toEqual(['名称'])
+    // Restore status so reorder check below keeps working
+    ;(checkboxes[2] as HTMLInputElement).click()
+    await nextTick()
 
     // Reorder: move "status" up above "protocol"
     ;(panel!.querySelector('button[aria-label="上移 状态"]') as HTMLButtonElement).click()
@@ -291,6 +305,38 @@ describe('Data display, tree, and text clamp', () => {
     bodyWrap.scrollLeft = 120
     bodyWrap.dispatchEvent(new Event('scroll'))
     expect(headerWrap.scrollLeft).toBe(120)
+  })
+
+  it('VDataTable shrinks minWidth below static scrollX when columns are hidden', async () => {
+    const wrapper = mount(VDataTable, {
+      props: {
+        scrollX: 960,
+        columnSettings: true,
+        columns: [
+          { key: 'name', label: '名称', width: '160px', fixed: 'left', hideable: false },
+          { key: 'colA', label: '列A', width: '240px' },
+          { key: 'colB', label: '列B', width: '240px' },
+        ],
+        rows: [{ id: 1, name: 'A', colA: '1', colB: '2' }],
+      },
+      slots: {
+        actions: '<button type="button">操作</button>',
+      },
+    })
+
+    expect(wrapper.find('.vk-table').attributes('style')).toContain('min-width: 960px')
+
+    await wrapper.find('.vk-table__settings-btn').trigger('click')
+    await nextTick()
+    const selectAllCb = document.body.querySelector(
+      '.vk-table__settings-header input[type="checkbox"]',
+    ) as HTMLInputElement
+    selectAllCb.click()
+    await nextTick()
+
+    // Only name (160) + actions (96) remain visible -> minWidth shrinks to 256px
+    expect(wrapper.find('.vk-table').attributes('style')).toContain('min-width: 256px')
+    wrapper.unmount()
   })
 
   it('VCodeBlock toggles copied state and VTree expands & selects nodes', async () => {

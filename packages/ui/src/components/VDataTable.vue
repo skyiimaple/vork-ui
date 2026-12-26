@@ -197,8 +197,15 @@ const visibleColumns = computed(() =>
   orderedColumns.value.filter((entry) => entry.visible).map((entry) => entry.column),
 )
 
+const visibleColumnSignature = computed(() => visibleColumns.value.map((col) => col.key).join('\0'))
 const visibleCount = computed(() => visibleColumns.value.length)
 const hiddenCount = computed(() => Math.max(0, props.columns.length - visibleCount.value))
+const allColumnsVisible = computed(
+  () => orderedColumns.value.length > 0 && orderedColumns.value.every((entry) => entry.visible),
+)
+const someColumnsVisible = computed(
+  () => !allColumnsVisible.value && orderedColumns.value.some((entry) => entry.visible),
+)
 const settingsTooltip = computed(() =>
   hiddenCount.value > 0
     ? `${props.columnSettingsLabel}（${visibleCount.value}/${props.columns.length}）`
@@ -233,6 +240,21 @@ function toggleColumnVisible(key: string, visible: boolean) {
   const next = columnSettingsState.value.map((item) =>
     item.key === key ? { ...item, visible } : { ...item },
   )
+  columnSettingsState.value = next
+  saveSettings(next)
+  emit('update:columnSettings', cloneSettings(next))
+}
+
+function toggleAllColumnsVisible(checked: boolean) {
+  const columnMap = new Map(props.columns.map((col) => [col.key, col]))
+  const next = columnSettingsState.value.map((item) => {
+    const col = columnMap.get(item.key)
+    if (col?.hideable === false) return { ...item, visible: true }
+    return { ...item, visible: checked }
+  })
+  if (next.length > 0 && next.every((item) => !item.visible)) {
+    next[0]!.visible = true
+  }
   columnSettingsState.value = next
   saveSettings(next)
   emit('update:columnSettings', cloneSettings(next))
@@ -375,11 +397,7 @@ const hasAnyFixed = computed(
     hasRightFixedCol.value,
 )
 
-const tableMinWidth = computed(() => {
-  if (props.scrollX !== undefined && props.scrollX !== '') {
-    return typeof props.scrollX === 'number' ? `${props.scrollX}px` : props.scrollX
-  }
-  if (!hasAnyFixed.value) return undefined
+const visibleTotalWidth = computed(() => {
   let total = props.selectable ? 40 : 0
   for (const col of visibleColumns.value) {
     total += parsePx(col.width) || parsePx(col.minWidth) || 140
@@ -387,7 +405,22 @@ const tableMinWidth = computed(() => {
   if (slots.actions) {
     total += parsePx(props.actionsWidth) || 96
   }
-  return `${total}px`
+  return total
+})
+
+const tableMinWidth = computed(() => {
+  if (props.scrollX !== undefined && props.scrollX !== '') {
+    const rawScrollX = typeof props.scrollX === 'number' ? `${props.scrollX}px` : props.scrollX
+    if (hiddenCount.value > 0) {
+      const scrollXPx = parsePx(rawScrollX)
+      if (scrollXPx > 0) {
+        return `${Math.min(scrollXPx, visibleTotalWidth.value)}px`
+      }
+    }
+    return rawScrollX
+  }
+  if (!hasAnyFixed.value) return undefined
+  return `${visibleTotalWidth.value}px`
 })
 
 const actionsColStyle = computed(() => ({ width: props.actionsWidth }))
@@ -510,6 +543,15 @@ function updateScrollbarWidth() {
 function updateHorizontalScroll() {
   const el = tableWrapRef.value
   if (!el) return
+  if (el.scrollWidth <= el.clientWidth + 1) {
+    if (el.scrollLeft !== 0) el.scrollLeft = 0
+    if (headerWrapRef.value && headerWrapRef.value.scrollLeft !== 0) {
+      headerWrapRef.value.scrollLeft = 0
+    }
+    scrolledLeft.value = false
+    scrolledRight.value = false
+    return
+  }
   scrolledLeft.value = el.scrollLeft > 1
   scrolledRight.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
 }
@@ -552,6 +594,7 @@ function handleTableScroll() {
 watch(
   () => [
     columnKeySignature.value,
+    visibleColumnSignature.value,
     props.selectable,
     props.density,
     props.scrollX,
@@ -724,7 +767,7 @@ defineExpose({
         aria-haspopup="dialog"
         @click="toggleSettings"
       >
-        <v-icon name="sliders-horizontal" :size="11" />
+        <v-icon name="settings" :size="12" />
         <span v-if="hiddenCount > 0" class="vk-table__settings-dot" aria-hidden="true" />
       </button>
 
@@ -928,12 +971,17 @@ defineExpose({
         >
           <div class="vk-table__settings-header">
             <span class="vk-table__settings-title">
-              {{ columnSettingsLabel }}
+              <v-checkbox
+                :model-value="allColumnsVisible"
+                :indeterminate="someColumnsVisible"
+                label="全选"
+                @update:model-value="toggleAllColumnsVisible"
+              />
               <span class="vk-table__settings-count">{{ visibleCount }}/{{ columns.length }}</span>
             </span>
             <button type="button" class="vk-table__settings-reset" @click="resetColumnSettings">
               <v-icon name="rotate-ccw" :size="12" />
-              <span>恢复默认</span>
+              <span>重置</span>
             </button>
           </div>
           <div class="vk-table__settings-list">
