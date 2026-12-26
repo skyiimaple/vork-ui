@@ -59,6 +59,7 @@ export default defineConfig({
       { text: 'AI 组件', link: '/ai/overview', activeMatch: '^/ai/' },
       { text: '图标与动效', link: '/icons/', activeMatch: '^/icons/' },
       { text: '组合式函数', link: '/composables/use-theme', activeMatch: '^/composables/' },
+      { text: '发版日志', link: '/guide/changelog', activeMatch: '^/guide/changelog' },
     ],
     sidebar: {
       '/guide/': [
@@ -67,6 +68,7 @@ export default defineConfig({
           items: [
             { text: '快速开始', link: '/guide/getting-started' },
             { text: '主题与设计令牌', link: '/guide/theming' },
+            { text: '发版日志', link: '/guide/changelog' },
           ],
         },
         {
