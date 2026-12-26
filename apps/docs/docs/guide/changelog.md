@@ -2,7 +2,7 @@
 
 `vork-ui` 遵循语义化版本（SemVer），通过版本 tag 经 npm Trusted Publishing（OIDC）自动发布。完整包级记录见仓库内 `packages/ui/CHANGELOG.md`。
 
-## Unreleased（计划 1.2.0）
+## 1.1.2
 
 ### 新增
 
