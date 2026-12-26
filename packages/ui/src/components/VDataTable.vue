@@ -15,6 +15,7 @@ export interface VTableColumn {
   align?: 'left' | 'center' | 'right'
   wrap?: boolean
   ellipsis?: boolean
+  fixed?: 'left' | 'right'
   hideable?: boolean
   defaultVisible?: boolean
 }
@@ -36,6 +37,9 @@ export interface VDataTableProps {
   density?: TableDensity
   maxHeight?: string
   stickyHeader?: boolean
+  scrollX?: string | number
+  fixedSelection?: boolean
+  fixedActions?: boolean
   virtual?: boolean
   rowHeight?: number
   overscan?: number
@@ -59,6 +63,8 @@ const props = withDefaults(defineProps<VDataTableProps>(), {
   rowKey: 'id',
   density: 'default',
   stickyHeader: false,
+  fixedSelection: undefined,
+  fixedActions: undefined,
   virtual: false,
   overscan: 6,
   dynamicRowHeight: false,
@@ -332,10 +338,221 @@ watch(settingsOpen, (isOpen) => {
   }
 })
 
+const measuredColWidths = ref<Record<string, number>>({})
+const scrolledLeft = ref(false)
+const scrolledRight = ref(false)
+let tableResizeObserver: ResizeObserver | null = null
+let scrollRafId: number | null = null
+
+function parsePx(raw?: string): number {
+  if (!raw) return 0
+  const trimmed = raw.trim()
+  const match = /^(\d+(?:\.\d+)?)px$/.exec(trimmed)
+  if (!match) return 0
+  const val = Number.parseFloat(match[1]!)
+  return Number.isFinite(val) && val > 0 ? val : 0
+}
+
+const hasLeftFixedCol = computed(() => visibleColumns.value.some((col) => col.fixed === 'left'))
+const hasRightFixedCol = computed(() => visibleColumns.value.some((col) => col.fixed === 'right'))
+
+const isSelectionFixed = computed(
+  () => props.selectable && (props.fixedSelection ?? hasLeftFixedCol.value),
+)
+const isActionsFixed = computed(
+  () => Boolean(slots.actions) && (props.fixedActions ?? hasRightFixedCol.value),
+)
+
+const hasAnyFixed = computed(
+  () =>
+    isSelectionFixed.value ||
+    isActionsFixed.value ||
+    hasLeftFixedCol.value ||
+    hasRightFixedCol.value,
+)
+
+const tableMinWidth = computed(() => {
+  if (props.scrollX !== undefined && props.scrollX !== '') {
+    return typeof props.scrollX === 'number' ? `${props.scrollX}px` : props.scrollX
+  }
+  return hasAnyFixed.value ? 'max-content' : undefined
+})
+
+function resolveColWidth(key: string, fallback: number): number {
+  const measured = measuredColWidths.value[key]
+  if (typeof measured === 'number' && measured > 0) return measured
+  return fallback
+}
+
+const fixedMeta = computed(() => {
+  const leftOffsets: Record<string, number> = {}
+  const rightOffsets: Record<string, number> = {}
+  let lastLeftKey: string | null = null
+  let firstRightKey: string | null = null
+
+  let leftCursor = 0
+  let selectionIsLastLeft = false
+  if (isSelectionFixed.value) {
+    leftCursor += resolveColWidth('__check__', 40)
+    if (!hasLeftFixedCol.value) selectionIsLastLeft = true
+  }
+
+  for (const col of visibleColumns.value) {
+    if (col.fixed !== 'left') continue
+    leftOffsets[col.key] = leftCursor
+    lastLeftKey = col.key
+    leftCursor += resolveColWidth(col.key, parsePx(col.width) || parsePx(col.minWidth) || 120)
+  }
+
+  let rightCursor = 0
+  let actionsIsFirstRight = false
+  if (isActionsFixed.value) {
+    rightCursor += resolveColWidth('__actions__', 88)
+    if (!hasRightFixedCol.value) actionsIsFirstRight = true
+  }
+
+  for (let i = visibleColumns.value.length - 1; i >= 0; i--) {
+    const col = visibleColumns.value[i]!
+    if (col.fixed !== 'right') continue
+    rightOffsets[col.key] = rightCursor
+    firstRightKey = col.key
+    rightCursor += resolveColWidth(col.key, parsePx(col.width) || parsePx(col.minWidth) || 120)
+  }
+
+  return {
+    leftOffsets,
+    rightOffsets,
+    lastLeftKey,
+    firstRightKey,
+    selectionIsLastLeft,
+    actionsIsFirstRight,
+  }
+})
+
+function getSelectionFixedClasses() {
+  if (!isSelectionFixed.value) return undefined
+  return {
+    'vk-table__cell--fixed': true,
+    'vk-table__cell--fixed-left': true,
+    'vk-table__cell--fixed-left-last': fixedMeta.value.selectionIsLastLeft,
+  }
+}
+
+function getActionsFixedClasses() {
+  if (!isActionsFixed.value) return undefined
+  return {
+    'vk-table__cell--fixed': true,
+    'vk-table__cell--fixed-right': true,
+    'vk-table__cell--fixed-right-first': fixedMeta.value.actionsIsFirstRight,
+  }
+}
+
+function getCellFixedClasses(col: VTableColumn) {
+  if (col.fixed === 'left') {
+    return {
+      'vk-table__cell--fixed': true,
+      'vk-table__cell--fixed-left': true,
+      'vk-table__cell--fixed-left-last': fixedMeta.value.lastLeftKey === col.key,
+    }
+  }
+  if (col.fixed === 'right') {
+    return {
+      'vk-table__cell--fixed': true,
+      'vk-table__cell--fixed-right': true,
+      'vk-table__cell--fixed-right-first': fixedMeta.value.firstRightKey === col.key,
+    }
+  }
+  return undefined
+}
+
+function getCellFixedStyle(col: VTableColumn): Record<string, string | undefined> {
+  const base: Record<string, string | undefined> = {
+    width: col.width,
+    minWidth: col.minWidth,
+    textAlign: col.align ?? 'left',
+  }
+  if (col.fixed === 'left') {
+    base.left = `${fixedMeta.value.leftOffsets[col.key] ?? 0}px`
+  } else if (col.fixed === 'right') {
+    base.right = `${fixedMeta.value.rightOffsets[col.key] ?? 0}px`
+  }
+  return base
+}
+
+function updateHorizontalScroll() {
+  const el = tableWrapRef.value
+  if (!el) return
+  scrolledLeft.value = el.scrollLeft > 1
+  scrolledRight.value = el.scrollLeft + el.clientWidth < el.scrollWidth - 1
+}
+
+function measureFixedHeaders() {
+  const el = tableWrapRef.value
+  if (!el || !hasAnyFixed.value) return
+  const headers = el.querySelectorAll('thead th[data-fixed-key]')
+  const next: Record<string, number> = {}
+  let changed = false
+  for (const th of headers) {
+    const key = th.getAttribute('data-fixed-key')
+    if (!key) continue
+    const width = Math.round(th.getBoundingClientRect().width)
+    if (width > 0) {
+      next[key] = width
+      if (measuredColWidths.value[key] !== width) changed = true
+    }
+  }
+  if (changed) {
+    measuredColWidths.value = next
+  }
+}
+
+function handleTableScroll() {
+  if (typeof window === 'undefined') {
+    updateHorizontalScroll()
+    return
+  }
+  if (scrollRafId !== null) return
+  scrollRafId = window.requestAnimationFrame(() => {
+    scrollRafId = null
+    updateHorizontalScroll()
+  })
+}
+
+watch(
+  () => [
+    columnKeySignature.value,
+    props.selectable,
+    props.density,
+    props.scrollX,
+    props.rows.length,
+  ],
+  () => {
+    void nextTick(() => {
+      measureFixedHeaders()
+      updateHorizontalScroll()
+    })
+  },
+)
+
 onMounted(() => {
   if (typeof document !== 'undefined') {
     document.addEventListener('pointerdown', handlePointerDown)
     document.addEventListener('keydown', handleKeydown)
+  }
+  const el = tableWrapRef.value
+  if (el) {
+    el.addEventListener('scroll', handleTableScroll, { passive: true })
+    if (typeof ResizeObserver !== 'undefined') {
+      tableResizeObserver = new ResizeObserver(() => {
+        measureFixedHeaders()
+        updateHorizontalScroll()
+      })
+      tableResizeObserver.observe(el)
+    }
+    void nextTick(() => {
+      measureFixedHeaders()
+      updateHorizontalScroll()
+    })
   }
 })
 
@@ -344,12 +561,23 @@ onUnmounted(() => {
     document.removeEventListener('pointerdown', handlePointerDown)
     document.removeEventListener('keydown', handleKeydown)
   }
+  if (tableWrapRef.value) {
+    tableWrapRef.value.removeEventListener('scroll', handleTableScroll)
+  }
+  if (tableResizeObserver) {
+    tableResizeObserver.disconnect()
+    tableResizeObserver = null
+  }
   if (typeof window !== 'undefined') {
     window.removeEventListener('resize', scheduleSettingsPosition)
     window.removeEventListener('scroll', scheduleSettingsPosition, true)
     if (rafId.value !== null) {
       window.cancelAnimationFrame(rafId.value)
       rafId.value = null
+    }
+    if (scrollRafId !== null) {
+      window.cancelAnimationFrame(scrollRafId)
+      scrollRafId = null
     }
   }
 })
@@ -463,13 +691,25 @@ defineExpose({
         :class="{
           'vk-table-wrap--scrollable': Boolean(effectiveMaxHeight),
           'vk-table-wrap--sticky': stickyHeader || Boolean(effectiveMaxHeight),
+          'vk-table-wrap--scrolled-left': scrolledLeft,
+          'vk-table-wrap--scrolled-right': scrolledRight,
         }"
         :style="effectiveMaxHeight ? { maxHeight: effectiveMaxHeight } : undefined"
       >
-        <table class="vk-table" :class="`vk-table--${density}`">
+        <table
+          class="vk-table"
+          :class="`vk-table--${density}`"
+          :style="tableMinWidth ? { minWidth: tableMinWidth } : undefined"
+        >
           <thead>
             <tr>
-              <th v-if="selectable" class="vk-table__cell--check">
+              <th
+                v-if="selectable"
+                data-fixed-key="__check__"
+                class="vk-table__cell--check"
+                :class="getSelectionFixedClasses()"
+                :style="isSelectionFixed ? { left: '0px' } : undefined"
+              >
                 <v-checkbox
                   :model-value="allSelected"
                   :indeterminate="someSelected"
@@ -479,11 +719,9 @@ defineExpose({
               <th
                 v-for="col in visibleColumns"
                 :key="col.key"
-                :style="{
-                  width: col.width,
-                  minWidth: col.minWidth,
-                  textAlign: col.align ?? 'left',
-                }"
+                :data-fixed-key="col.key"
+                :class="getCellFixedClasses(col)"
+                :style="getCellFixedStyle(col)"
               >
                 <button
                   v-if="col.sortable"
@@ -505,7 +743,15 @@ defineExpose({
                 </button>
                 <span v-else>{{ col.label }}</span>
               </th>
-              <th v-if="$slots.actions" class="vk-table__cell--actions">操作</th>
+              <th
+                v-if="$slots.actions"
+                data-fixed-key="__actions__"
+                class="vk-table__cell--actions"
+                :class="getActionsFixedClasses()"
+                :style="isActionsFixed ? { right: '0px' } : undefined"
+              >
+                操作
+              </th>
             </tr>
           </thead>
           <tbody v-if="loading">
@@ -537,7 +783,12 @@ defineExpose({
                   : undefined
               "
             >
-              <td v-if="selectable" class="vk-table__cell--check">
+              <td
+                v-if="selectable"
+                class="vk-table__cell--check"
+                :class="getSelectionFixedClasses()"
+                :style="isSelectionFixed ? { left: '0px' } : undefined"
+              >
                 <v-checkbox
                   :model-value="selectedKeys.includes(entry.key)"
                   @update:model-value="(val) => toggleRow(entry.key, val)"
@@ -546,15 +797,14 @@ defineExpose({
               <td
                 v-for="col in visibleColumns"
                 :key="col.key"
-                :class="{
-                  'vk-table__cell--wrap': col.wrap,
-                  'vk-table__cell--ellipsis': col.ellipsis,
-                }"
-                :style="{
-                  width: col.width,
-                  minWidth: col.minWidth,
-                  textAlign: col.align ?? 'left',
-                }"
+                :class="[
+                  getCellFixedClasses(col),
+                  {
+                    'vk-table__cell--wrap': col.wrap,
+                    'vk-table__cell--ellipsis': col.ellipsis,
+                  },
+                ]"
+                :style="getCellFixedStyle(col)"
               >
                 <slot
                   :name="`cell-${col.key}`"
@@ -565,7 +815,12 @@ defineExpose({
                   {{ entry.item[col.key] ?? '' }}
                 </slot>
               </td>
-              <td v-if="$slots.actions" class="vk-table__cell--actions">
+              <td
+                v-if="$slots.actions"
+                class="vk-table__cell--actions"
+                :class="getActionsFixedClasses()"
+                :style="isActionsFixed ? { right: '0px' } : undefined"
+              >
                 <slot name="actions" :row="entry.item" :index="entry.index" />
               </td>
             </tr>

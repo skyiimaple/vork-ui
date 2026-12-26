@@ -16,16 +16,49 @@ import {
 const toast = useToast()
 
 const columns: readonly VTableColumn[] = [
-  { key: 'name', label: '平台名称', sortable: true, minWidth: '150px', hideable: false },
+  {
+    key: 'name',
+    label: '平台名称',
+    sortable: true,
+    width: '160px',
+    fixed: 'left',
+    hideable: false,
+  },
   { key: 'protocol', label: '协议', width: '170px' },
+  { key: 'region', label: '区域', width: '140px' },
   { key: 'rpm', label: 'RPM 限额', sortable: true, align: 'right', width: '110px' },
   { key: 'status', label: '状态', width: '120px' },
+  { key: 'updatedAt', label: '更新时间', width: '160px' },
 ]
 
 const rawRows: readonly RowRecord[] = [
-  { id: 'ds', name: 'DeepSeek V3', protocol: 'openai_compatible', rpm: 120, status: 'active' },
-  { id: 'claude', name: 'Claude Sonnet', protocol: 'anthropic', rpm: 60, status: 'active' },
-  { id: 'gemini', name: 'Gemini 2.5 Pro', protocol: 'gemini', rpm: 90, status: 'warning' },
+  {
+    id: 'ds',
+    name: 'DeepSeek V3',
+    protocol: 'openai_compatible',
+    region: 'cn-shanghai',
+    rpm: 120,
+    status: 'active',
+    updatedAt: '2026-12-26 14:20',
+  },
+  {
+    id: 'claude',
+    name: 'Claude Sonnet',
+    protocol: 'anthropic',
+    region: 'us-west-1',
+    rpm: 60,
+    status: 'active',
+    updatedAt: '2026-12-25 18:05',
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini 2.5 Pro',
+    protocol: 'gemini',
+    region: 'ap-southeast-1',
+    rpm: 90,
+    status: 'warning',
+    updatedAt: '2026-12-24 09:42',
+  },
 ]
 
 const density = ref<TableDensity>('default')
@@ -45,13 +78,16 @@ const sortOrder = ref<SortOrder>('desc')
 
 const bigRows: readonly RowRecord[] = Array.from({ length: 5000 }, (_, i) => {
   const protocols = ['openai_compatible', 'anthropic', 'gemini']
+  const regions = ['cn-shanghai', 'cn-beijing', 'ap-southeast-1', 'us-west-1']
   const statuses = ['active', 'warning']
   return {
     id: `row-${i + 1}`,
     name: `模型节点 #${i + 1}`,
     protocol: protocols[i % protocols.length]!,
+    region: regions[i % regions.length]!,
     rpm: 30 + ((i * 17) % 270),
     status: statuses[i % 5 === 0 ? 1 : 0]!,
+    updatedAt: `2026-12-${String((i % 26) + 1).padStart(2, '0')} 10:${String(i % 60).padStart(2, '0')}`,
   }
 })
 
@@ -105,6 +141,8 @@ const displayRows = computed(() => {
       :density="density"
       :virtual="virtualMode"
       :max-height="virtualMode ? '360px' : undefined"
+      scroll-x="960px"
+      fixed-actions
       :loading="loading"
       column-settings
       storage-key="vork-ui-docs-demo-table"

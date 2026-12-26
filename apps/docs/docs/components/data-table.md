@@ -45,6 +45,9 @@ import DataTableDemo from '../.vitepress/demos/DataTableDemo.vue'
 | `density`             | `'compact' \| 'default' \| 'comfortable'`                    | `'default'`  | 表格行密度，控制表头与单元格上下内边距                                    |
 | `maxHeight`           | `string`                                                     | —            | 最大高度（如 `'360px'`），开启纵向滚动与粘性头                            |
 | `stickyHeader`        | `boolean`                                                    | `false`      | 是否固定表头在滚动容器顶部                                                |
+| `scrollX`             | `string \| number`                                           | —            | 表格最小宽度（如 `960` / `'960px'` / `'max-content'`），溢出时横向滚动    |
+| `fixedSelection`      | `boolean`                                                    | 自动判断     | 复选框列是否固定在左侧（存在 `fixed: 'left'` 列时默认自动开启）           |
+| `fixedActions`        | `boolean`                                                    | 自动判断     | 操作列是否固定在右侧（存在 `fixed: 'right'` 列时默认自动开启）            |
 | `virtual`             | `boolean`                                                    | `false`      | 开启纵向虚拟滚动（复用 `useVirtualList`）                                 |
 | `rowHeight`           | `number`                                                     | 按密度自动   | 定高或动态行高初始估算值（`compact: 34 / default: 40 / comfortable: 48`） |
 | `overscan`            | `number`                                                     | `6`          | 虚拟滚动上下额外缓冲行数                                                  |
@@ -100,6 +103,7 @@ export interface VTableColumn {
   align?: 'left' | 'center' | 'right'
   wrap?: boolean
   ellipsis?: boolean
+  fixed?: 'left' | 'right'
   hideable?: boolean
   defaultVisible?: boolean
 }

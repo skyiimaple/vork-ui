@@ -250,6 +250,42 @@ describe('Data display, tree, and text clamp', () => {
     remount.unmount()
   })
 
+  it('VDataTable supports scrollX and left/right fixed columns with auto selection/actions pin', () => {
+    const wrapper = mount(VDataTable, {
+      props: {
+        scrollX: 980,
+        selectable: true,
+        columns: [
+          { key: 'title', label: '标题', width: '200px', fixed: 'left' },
+          { key: 'type', label: '类型', width: '120px' },
+          { key: 'status', label: '状态', width: '110px', fixed: 'right' },
+        ],
+        rows: [{ id: 1, title: '文章一', type: '深度稿', status: '已发布' }],
+      },
+      slots: {
+        actions: '<button type="button">编辑</button>',
+      },
+    })
+
+    expect(wrapper.find('.vk-table').attributes('style')).toContain('min-width: 980px')
+
+    const headers = wrapper.findAll('thead th')
+    // Selection auto-fixed left at 0px
+    expect(headers[0]!.classes()).toContain('vk-table__cell--fixed-left')
+    expect(headers[0]!.attributes('style')).toContain('left: 0px')
+    // Title fixed left after 40px checkbox column, marked as last left fixed
+    expect(headers[1]!.classes()).toContain('vk-table__cell--fixed-left-last')
+    expect(headers[1]!.attributes('style')).toContain('left: 40px')
+    // Middle column is not fixed
+    expect(headers[2]!.classes()).not.toContain('vk-table__cell--fixed')
+    // Status fixed right after 88px fallback actions column, marked as first right fixed
+    expect(headers[3]!.classes()).toContain('vk-table__cell--fixed-right-first')
+    expect(headers[3]!.attributes('style')).toContain('right: 88px')
+    // Actions auto-fixed right at 0px
+    expect(headers[4]!.classes()).toContain('vk-table__cell--fixed-right')
+    expect(headers[4]!.attributes('style')).toContain('right: 0px')
+  })
+
   it('VCodeBlock toggles copied state and VTree expands & selects nodes', async () => {
     const codeWrapper = mount(VCodeBlock, { props: { code: 'const x = 1', language: 'ts' } })
     await codeWrapper.find('button[aria-label="复制代码"]').trigger('click')
