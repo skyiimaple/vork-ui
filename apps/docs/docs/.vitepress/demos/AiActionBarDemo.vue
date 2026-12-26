@@ -17,7 +17,7 @@ function handleRegenerate() {
       copy-text="这是由 vork-ui VAiActionBar 复制的文本内容。"
       :tokens="428"
       :duration-ms="1120"
-      model="claude-3-7-sonnet"
+      model="claude-sonnet-5-6"
       @regenerate="handleRegenerate"
     >
       <template #extra>

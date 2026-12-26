@@ -406,14 +406,14 @@ function enabledModelCount(provider: VAiProviderConfig) {
                 :id="fieldId('draft-id')"
                 v-model="draftModelId"
                 mono
-                placeholder="gpt-4o-mini"
+                placeholder="gpt-6-luna"
               />
             </v-form-field>
             <v-form-field :label="text.modelLabel" :for-id="fieldId('draft-label')">
               <v-input
                 :id="fieldId('draft-label')"
                 v-model="draftModelLabel"
-                placeholder="GPT-4o mini"
+                placeholder="GPT-6 Luna"
               />
             </v-form-field>
             <v-form-field :label="text.modelDescription" :for-id="fieldId('draft-desc')">

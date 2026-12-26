@@ -19,7 +19,7 @@ import AiActionBarDemo from '../.vitepress/demos/AiActionBarDemo.vue'
     :copy-text="replyText"
     :tokens="428"
     :duration-ms="1120"
-    model="claude-3-7-sonnet"
+    model="claude-sonnet-5-6"
     @regenerate="onRegenerate"
   />
 </template>

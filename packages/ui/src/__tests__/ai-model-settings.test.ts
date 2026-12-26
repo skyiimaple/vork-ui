@@ -19,13 +19,13 @@ function sampleProviders(): VAiProviderConfig[] {
       enabled: true,
       models: [
         {
-          id: 'gpt-4o',
-          label: 'GPT-4o',
+          id: 'gpt-6.1-sol',
+          label: 'GPT-6.1 Sol',
           enabled: true,
           description: '多模态旗舰',
           tags: ['Vision'],
         },
-        { id: 'gpt-4o-mini', label: 'GPT-4o mini', enabled: false },
+        { id: 'gpt-6-luna', label: 'GPT-6 Luna', enabled: false },
       ],
     },
     {
@@ -33,7 +33,9 @@ function sampleProviders(): VAiProviderConfig[] {
       name: 'DeepSeek',
       baseUrl: 'https://api.deepseek.com',
       enabled: true,
-      models: [{ id: 'deepseek-chat', label: 'DeepSeek Chat', enabled: true, tags: ['Fast'] }],
+      models: [
+        { id: 'deepseek-flash', label: 'DeepSeek V4.1 Flash', enabled: true, tags: ['Fast'] },
+      ],
     },
   ]
 }
@@ -46,7 +48,7 @@ describe('VAiModelSettings', () => {
 
     expect(wrapper.text()).toContain('OpenAI')
     expect(wrapper.text()).toContain('DeepSeek')
-    expect(wrapper.text()).toContain('GPT-4o')
+    expect(wrapper.text()).toContain('GPT-6.1 Sol')
     expect(wrapper.text()).toContain('Vision')
     const baseUrlInput = wrapper
       .findAll('input')
@@ -67,8 +69,8 @@ describe('VAiModelSettings', () => {
     await wrapper.find('[data-provider-id="deepseek"]').trigger('click')
     expect(activeId.value).toBe('deepseek')
     await nextTick()
-    expect(wrapper.text()).toContain('DeepSeek Chat')
-    expect(wrapper.text()).not.toContain('GPT-4o mini')
+    expect(wrapper.text()).toContain('DeepSeek V4.1 Flash')
+    expect(wrapper.text()).not.toContain('GPT-6 Luna')
   })
 
   it('toggles provider and model enabled state without mutating props', async () => {
@@ -86,7 +88,7 @@ describe('VAiModelSettings', () => {
     expect(original[0]?.enabled).toBe(true)
     expect(wrapper.emitted()).toBeTruthy()
 
-    const modelSwitch = wrapper.find('[data-model-id="gpt-4o"]').find('[role="switch"]')
+    const modelSwitch = wrapper.find('[data-model-id="gpt-6.1-sol"]').find('[role="switch"]')
     await modelSwitch.trigger('click')
     expect(providers.value[0]?.models[0]?.enabled).toBe(false)
     expect(original[0]?.models[0]?.enabled).toBe(true)
@@ -117,8 +119,8 @@ describe('VAiModelSettings', () => {
 
     const addModelBtn = wrapper.findAll('button').find((btn) => btn.text().includes('新增模型'))
     await addModelBtn!.trigger('click')
-    await wrapper.find('input[placeholder="gpt-4o-mini"]').setValue('custom-reasoner')
-    await wrapper.find('input[placeholder="GPT-4o mini"]').setValue('Custom Reasoner')
+    await wrapper.find('input[placeholder="gpt-6-luna"]').setValue('custom-reasoner')
+    await wrapper.find('input[placeholder="GPT-6 Luna"]').setValue('Custom Reasoner')
     const confirmBtn = wrapper.findAll('button').find((btn) => btn.text() === '添加')
     await confirmBtn!.trigger('click')
     expect(providers.value[0]?.models.some((model) => model.id === 'custom-reasoner')).toBe(true)
@@ -162,11 +164,14 @@ describe('VAiModelSettings', () => {
 
   it('maps enabled models to picker options with provider-scoped ids', () => {
     const options = toAiModelPickerOptions(sampleProviders())
-    expect(options.map((item) => item.id)).toEqual(['openai:gpt-4o', 'deepseek:deepseek-chat'])
-    expect(createAiModelOptionId('openai', 'gpt-4o')).toBe('openai:gpt-4o')
-    expect(parseAiModelOptionId('openai:gpt-4o')).toEqual({
+    expect(options.map((item) => item.id)).toEqual([
+      'openai:gpt-6.1-sol',
+      'deepseek:deepseek-flash',
+    ])
+    expect(createAiModelOptionId('openai', 'gpt-6.1-sol')).toBe('openai:gpt-6.1-sol')
+    expect(parseAiModelOptionId('openai:gpt-6.1-sol')).toEqual({
       providerId: 'openai',
-      modelId: 'gpt-4o',
+      modelId: 'gpt-6.1-sol',
     })
   })
 })

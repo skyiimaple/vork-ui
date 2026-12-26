@@ -10,7 +10,7 @@ import {
 } from 'vork-ui'
 
 const activeProviderId = ref<string | null>('openai')
-const selectedModelId = ref<string | null>('openai:gpt-4o')
+const selectedModelId = ref<string | null>('openai:gpt-6.1-sol')
 const demoEngine = ref(false)
 const testMessage = ref('')
 
@@ -23,15 +23,15 @@ const providers = ref<VAiProviderConfig[]>([
     enabled: true,
     models: [
       {
-        id: 'gpt-4o',
-        label: 'GPT-4o',
+        id: 'gpt-6.1-sol',
+        label: 'GPT-6.1 Sol',
         description: '多模态旗舰模型',
         tags: ['Vision', 'Tools'],
         enabled: true,
       },
       {
-        id: 'gpt-4o-mini',
-        label: 'GPT-4o mini',
+        id: 'gpt-6-luna',
+        label: 'GPT-6 Luna',
         description: '更快、更便宜的日常模型',
         tags: ['Fast'],
         enabled: true,
@@ -46,8 +46,8 @@ const providers = ref<VAiProviderConfig[]>([
     enabled: true,
     models: [
       {
-        id: 'claude-sonnet',
-        label: 'Claude Sonnet',
+        id: 'claude-sonnet-5-6',
+        label: 'Claude Sonnet 5.6',
         description: '长上下文与工具调用',
         tags: ['200K'],
         enabled: true,
@@ -62,8 +62,8 @@ const providers = ref<VAiProviderConfig[]>([
     enabled: false,
     models: [
       {
-        id: 'deepseek-chat',
-        label: 'DeepSeek Chat',
+        id: 'deepseek-flash',
+        label: 'DeepSeek V4.1 Flash',
         tags: ['Fast'],
         enabled: true,
       },

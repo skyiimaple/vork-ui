@@ -40,6 +40,7 @@ export interface VDataTableProps {
   scrollX?: string | number
   fixedSelection?: boolean
   fixedActions?: boolean
+  actionsWidth?: string
   virtual?: boolean
   rowHeight?: number
   overscan?: number
@@ -65,6 +66,7 @@ const props = withDefaults(defineProps<VDataTableProps>(), {
   stickyHeader: false,
   fixedSelection: undefined,
   fixedActions: undefined,
+  actionsWidth: '96px',
   virtual: false,
   overscan: 6,
   dynamicRowHeight: false,
@@ -85,7 +87,9 @@ const emit = defineEmits<{
 }>()
 
 const slots = useSlots()
+const headerWrapRef = ref<HTMLElement | null>(null)
 const tableWrapRef = ref<HTMLElement | null>(null)
+const scrollbarWidth = ref(0)
 const settingsBtnRef = ref<HTMLButtonElement | null>(null)
 const settingsPanelRef = ref<HTMLElement | null>(null)
 const settingsOpen = ref(false)
@@ -375,8 +379,23 @@ const tableMinWidth = computed(() => {
   if (props.scrollX !== undefined && props.scrollX !== '') {
     return typeof props.scrollX === 'number' ? `${props.scrollX}px` : props.scrollX
   }
-  return hasAnyFixed.value ? 'max-content' : undefined
+  if (!hasAnyFixed.value) return undefined
+  let total = props.selectable ? 40 : 0
+  for (const col of visibleColumns.value) {
+    total += parsePx(col.width) || parsePx(col.minWidth) || 140
+  }
+  if (slots.actions) {
+    total += parsePx(props.actionsWidth) || 96
+  }
+  return `${total}px`
 })
+
+const actionsColStyle = computed(() => ({ width: props.actionsWidth }))
+
+function getColGroupStyle(col: VTableColumn): Record<string, string> | undefined {
+  const width = col.width || col.minWidth
+  return width ? { width } : undefined
+}
 
 function resolveColWidth(key: string, fallback: number): number {
   const measured = measuredColWidths.value[key]
@@ -407,7 +426,7 @@ const fixedMeta = computed(() => {
   let rightCursor = 0
   let actionsIsFirstRight = false
   if (isActionsFixed.value) {
-    rightCursor += resolveColWidth('__actions__', 88)
+    rightCursor += resolveColWidth('__actions__', parsePx(props.actionsWidth) || 96)
     if (!hasRightFixedCol.value) actionsIsFirstRight = true
   }
 
@@ -479,6 +498,15 @@ function getCellFixedStyle(col: VTableColumn): Record<string, string | undefined
   return base
 }
 
+function updateScrollbarWidth() {
+  const el = tableWrapRef.value
+  if (!el) return
+  const width = Math.max(0, el.offsetWidth - el.clientWidth)
+  if (scrollbarWidth.value !== width) {
+    scrollbarWidth.value = width
+  }
+}
+
 function updateHorizontalScroll() {
   const el = tableWrapRef.value
   if (!el) return
@@ -487,7 +515,7 @@ function updateHorizontalScroll() {
 }
 
 function measureFixedHeaders() {
-  const el = tableWrapRef.value
+  const el = headerWrapRef.value
   if (!el || !hasAnyFixed.value) return
   const headers = el.querySelectorAll('thead th[data-fixed-key]')
   const next: Record<string, number> = {}
@@ -507,6 +535,9 @@ function measureFixedHeaders() {
 }
 
 function handleTableScroll() {
+  if (headerWrapRef.value && tableWrapRef.value) {
+    headerWrapRef.value.scrollLeft = tableWrapRef.value.scrollLeft
+  }
   if (typeof window === 'undefined') {
     updateHorizontalScroll()
     return
@@ -525,9 +556,12 @@ watch(
     props.density,
     props.scrollX,
     props.rows.length,
+    effectiveMaxHeight.value,
+    props.actionsWidth,
   ],
   () => {
     void nextTick(() => {
+      updateScrollbarWidth()
       measureFixedHeaders()
       updateHorizontalScroll()
     })
@@ -544,12 +578,14 @@ onMounted(() => {
     el.addEventListener('scroll', handleTableScroll, { passive: true })
     if (typeof ResizeObserver !== 'undefined') {
       tableResizeObserver = new ResizeObserver(() => {
+        updateScrollbarWidth()
         measureFixedHeaders()
         updateHorizontalScroll()
       })
       tableResizeObserver.observe(el)
     }
     void nextTick(() => {
+      updateScrollbarWidth()
       measureFixedHeaders()
       updateHorizontalScroll()
     })
@@ -664,7 +700,14 @@ defineExpose({
 
     <div
       class="vk-table-stage"
-      :class="[`vk-table-stage--${density}`, { 'vk-table-stage--with-settings': columnSettings }]"
+      :class="[
+        `vk-table-stage--${density}`,
+        {
+          'vk-table-stage--with-settings': columnSettings,
+          'vk-table-stage--scrolled-left': scrolledLeft,
+          'vk-table-stage--scrolled-right': scrolledRight,
+        },
+      ]"
     >
       <button
         v-if="columnSettings"
@@ -681,26 +724,25 @@ defineExpose({
         aria-haspopup="dialog"
         @click="toggleSettings"
       >
-        <v-icon name="sliders-horizontal" :size="14" />
+        <v-icon name="sliders-horizontal" :size="11" />
         <span v-if="hiddenCount > 0" class="vk-table__settings-dot" aria-hidden="true" />
       </button>
 
       <div
-        ref="tableWrapRef"
-        class="vk-table-wrap"
-        :class="{
-          'vk-table-wrap--scrollable': Boolean(effectiveMaxHeight),
-          'vk-table-wrap--sticky': stickyHeader || Boolean(effectiveMaxHeight),
-          'vk-table-wrap--scrolled-left': scrolledLeft,
-          'vk-table-wrap--scrolled-right': scrolledRight,
-        }"
-        :style="effectiveMaxHeight ? { maxHeight: effectiveMaxHeight } : undefined"
+        ref="headerWrapRef"
+        class="vk-table-header-wrap"
+        :style="scrollbarWidth > 0 ? { paddingRight: `${scrollbarWidth}px` } : undefined"
       >
         <table
-          class="vk-table"
+          class="vk-table vk-table--header"
           :class="`vk-table--${density}`"
           :style="tableMinWidth ? { minWidth: tableMinWidth } : undefined"
         >
+          <colgroup>
+            <col v-if="selectable" style="width: 40px" />
+            <col v-for="col in visibleColumns" :key="col.key" :style="getColGroupStyle(col)" />
+            <col v-if="$slots.actions" :style="actionsColStyle" />
+          </colgroup>
           <thead>
             <tr>
               <th
@@ -754,6 +796,30 @@ defineExpose({
               </th>
             </tr>
           </thead>
+        </table>
+      </div>
+
+      <div
+        ref="tableWrapRef"
+        class="vk-table-wrap vk-table-body-wrap"
+        :class="{
+          'vk-table-wrap--scrollable': Boolean(effectiveMaxHeight),
+          'vk-table-wrap--sticky': stickyHeader || Boolean(effectiveMaxHeight),
+          'vk-table-wrap--scrolled-left': scrolledLeft,
+          'vk-table-wrap--scrolled-right': scrolledRight,
+        }"
+        :style="effectiveMaxHeight ? { maxHeight: effectiveMaxHeight } : undefined"
+      >
+        <table
+          class="vk-table vk-table--body"
+          :class="`vk-table--${density}`"
+          :style="tableMinWidth ? { minWidth: tableMinWidth } : undefined"
+        >
+          <colgroup>
+            <col v-if="selectable" style="width: 40px" />
+            <col v-for="col in visibleColumns" :key="col.key" :style="getColGroupStyle(col)" />
+            <col v-if="$slots.actions" :style="actionsColStyle" />
+          </colgroup>
           <tbody v-if="loading">
             <tr v-for="n in 4" :key="n" class="vk-table__row--state">
               <td class="vk-table__cell--loading" :colspan="effectiveColspan">

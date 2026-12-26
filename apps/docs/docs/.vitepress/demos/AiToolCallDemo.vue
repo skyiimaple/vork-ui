@@ -7,8 +7,8 @@ import { VAiToolCall } from 'vork-ui'
     <v-ai-tool-call
       name="ai_gateway_invoke"
       status="running"
-      summary="正在调用 deepseek-chat…"
-      :input="{ platformCode: 'deepseek', model: 'deepseek-chat' }"
+      summary="正在调用 deepseek-flash…"
+      :input="{ platformCode: 'deepseek', model: 'deepseek-flash' }"
     />
 
     <v-ai-tool-call

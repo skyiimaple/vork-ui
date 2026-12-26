@@ -34,7 +34,7 @@ const columns: readonly VTableColumn[] = [
 const rawRows: readonly RowRecord[] = [
   {
     id: 'ds',
-    name: 'DeepSeek V3',
+    name: 'DeepSeek V4.1 Flash',
     protocol: 'openai_compatible',
     region: 'cn-shanghai',
     rpm: 120,
@@ -43,7 +43,7 @@ const rawRows: readonly RowRecord[] = [
   },
   {
     id: 'claude',
-    name: 'Claude Sonnet',
+    name: 'Claude Sonnet 5.6',
     protocol: 'anthropic',
     region: 'us-west-1',
     rpm: 60,
@@ -52,7 +52,7 @@ const rawRows: readonly RowRecord[] = [
   },
   {
     id: 'gemini',
-    name: 'Gemini 2.5 Pro',
+    name: 'Gemini 4 Neon',
     protocol: 'gemini',
     region: 'ap-southeast-1',
     rpm: 90,

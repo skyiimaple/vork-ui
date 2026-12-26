@@ -18,7 +18,7 @@ import { VAiActionBar, VAiBubble } from 'vork-ui'
           copy-text="VAppShell 默认使用 collapseMode='hidden'..."
           :tokens="86"
           :duration-ms="640"
-          model="deepseek-chat"
+          model="deepseek-flash"
         />
       </template>
     </v-ai-bubble>

@@ -2,36 +2,36 @@
 import { ref } from 'vue'
 import { VAiModelPicker, VBadge, type VAiModelOption } from 'vork-ui'
 
-const modelId = ref<string | null>('deepseek-r1')
+const modelId = ref<string | null>('deepseek-v4-pro')
 
 const models: readonly VAiModelOption[] = [
   {
-    id: 'deepseek-r1',
-    label: 'DeepSeek R1',
+    id: 'deepseek-v4-pro',
+    label: 'DeepSeek V4 Pro',
     provider: 'DeepSeek',
     description: '适合复杂推理、代码重构与根因分析',
-    contextWindow: '64K',
+    contextWindow: '1M',
     tags: ['Reasoning'],
   },
   {
-    id: 'deepseek-v3',
-    label: 'DeepSeek V3',
+    id: 'deepseek-flash',
+    label: 'DeepSeek V4.1 Flash',
     provider: 'DeepSeek',
     description: '高性价比通用对话与结构化输出',
-    contextWindow: '64K',
+    contextWindow: '1M',
     tags: ['Fast'],
   },
   {
-    id: 'claude-3-7-sonnet',
-    label: 'Claude 3.7 Sonnet',
+    id: 'claude-sonnet-5-6',
+    label: 'Claude Sonnet 5.6',
     provider: 'Anthropic',
     description: '工程能力均衡，长程工具调用稳定',
     contextWindow: '200K',
     tags: ['Tools', 'Vision'],
   },
   {
-    id: 'gemini-2.5-pro',
-    label: 'Gemini 2.5 Pro',
+    id: 'gemini-4-neon',
+    label: 'Gemini 4 Neon',
     provider: 'Google',
     description: '超长上下文多模态模型',
     contextWindow: '1M',

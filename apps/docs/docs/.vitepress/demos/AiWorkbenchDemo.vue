@@ -52,24 +52,24 @@ const stream = useAiStream()
 
 const models: readonly VAiModelOption[] = [
   {
-    id: 'deepseek-r1',
-    label: 'DeepSeek R1',
+    id: 'deepseek-v4-pro',
+    label: 'DeepSeek V4 Pro',
     provider: 'DeepSeek',
     description: '深度推理模型，适合架构排查与代码生成',
-    contextWindow: '64K',
+    contextWindow: '1M',
     tags: ['Reasoning', 'Streaming'],
   },
   {
-    id: 'claude-3-7-sonnet',
-    label: 'Claude 3.7 Sonnet',
+    id: 'claude-sonnet-5-6',
+    label: 'Claude Sonnet 5.6',
     provider: 'Anthropic',
     description: '均衡型工程助手，工具调用准确率高',
     contextWindow: '200K',
     tags: ['Tools', 'Vision'],
   },
   {
-    id: 'gemini-2.5-pro',
-    label: 'Gemini 2.5 Pro',
+    id: 'gemini-4-neon',
+    label: 'Gemini 4 Neon',
     provider: 'Google',
     description: '长上下文分析与多模态理解',
     contextWindow: '1M',
@@ -77,7 +77,7 @@ const models: readonly VAiModelOption[] = [
   },
 ]
 
-const selectedModel = ref<string>('deepseek-r1')
+const selectedModel = ref<string>('deepseek-v4-pro')
 const activeConvId = ref<string>('conv-gateway')
 const draft = ref('')
 const attachments = ref([{ id: 'att-1', name: 'vitepress-config.ts', meta: '3.2 KB' }])

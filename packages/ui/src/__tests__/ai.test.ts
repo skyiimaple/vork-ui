@@ -63,8 +63,8 @@ describe('AI components and useAiStream', () => {
       props: {
         name: 'ai_gateway_invoke',
         status: 'success',
-        summary: 'deepseek-chat · 128 tokens',
-        input: { model: 'deepseek-chat', temperature: 0.2 },
+        summary: 'deepseek-flash · 128 tokens',
+        input: { model: 'deepseek-flash', temperature: 0.2 },
         output: { ok: true },
         durationMs: 320,
       },
@@ -74,7 +74,7 @@ describe('AI components and useAiStream', () => {
     expect(wrapper.find('.vk-ai-tool__body').exists()).toBe(false)
 
     await wrapper.find('button.vk-ai-tool__head').trigger('click')
-    expect(wrapper.find('.vk-ai-tool__body').text()).toContain('"deepseek-chat"')
+    expect(wrapper.find('.vk-ai-tool__body').text()).toContain('"deepseek-flash"')
     expect(wrapper.find('.vk-ai-tool__body').text()).toContain('"ok": true')
   })
 
@@ -201,16 +201,16 @@ describe('AI components and useAiStream', () => {
   })
 
   it('VAiModelPicker filters models and emits selection', async () => {
-    const picked = ref('gpt-4o')
+    const picked = ref('gpt-6.1-sol')
     const wrapper = mount({
       components: { VAiModelPicker },
       setup: () => ({
         picked,
         models: [
-          { id: 'gpt-4o', label: 'GPT-4o', provider: 'OpenAI', contextWindow: '128K' },
+          { id: 'gpt-6.1-sol', label: 'GPT-6.1 Sol', provider: 'OpenAI', contextWindow: '1M' },
           {
-            id: 'claude-sonnet',
-            label: 'Claude Sonnet',
+            id: 'claude-sonnet-5-6',
+            label: 'Claude Sonnet 5.6',
             provider: 'Anthropic',
             contextWindow: '200K',
           },
@@ -231,7 +231,7 @@ describe('AI components and useAiStream', () => {
     expect(options).toHaveLength(1)
     ;(options[0] as HTMLButtonElement).click()
     await nextTick()
-    expect(picked.value).toBe('claude-sonnet')
+    expect(picked.value).toBe('claude-sonnet-5-6')
     wrapper.unmount()
   })
 

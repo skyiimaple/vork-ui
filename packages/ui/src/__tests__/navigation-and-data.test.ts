@@ -278,12 +278,19 @@ describe('Data display, tree, and text clamp', () => {
     expect(headers[1]!.attributes('style')).toContain('left: 40px')
     // Middle column is not fixed
     expect(headers[2]!.classes()).not.toContain('vk-table__cell--fixed')
-    // Status fixed right after 88px fallback actions column, marked as first right fixed
+    // Status fixed right after 96px fallback actions column, marked as first right fixed
     expect(headers[3]!.classes()).toContain('vk-table__cell--fixed-right-first')
-    expect(headers[3]!.attributes('style')).toContain('right: 88px')
+    expect(headers[3]!.attributes('style')).toContain('right: 96px')
     // Actions auto-fixed right at 0px
     expect(headers[4]!.classes()).toContain('vk-table__cell--fixed-right')
     expect(headers[4]!.attributes('style')).toContain('right: 0px')
+
+    // Split header & body wrappers sync horizontal scrollLeft
+    const headerWrap = wrapper.find('.vk-table-header-wrap').element as HTMLElement
+    const bodyWrap = wrapper.find('.vk-table-body-wrap').element as HTMLElement
+    bodyWrap.scrollLeft = 120
+    bodyWrap.dispatchEvent(new Event('scroll'))
+    expect(headerWrap.scrollLeft).toBe(120)
   })
 
   it('VCodeBlock toggles copied state and VTree expands & selects nodes', async () => {
