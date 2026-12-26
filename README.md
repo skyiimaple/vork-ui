@@ -43,7 +43,7 @@ pnpm build        # 构建组件库与文档站
 
 `packages/ui` 通过 [`.github/workflows/publish.yml`](./.github/workflows/publish.yml) 发布。只有推送版本 tag（例如 `v1.1.0`）才会触发，日常 `main` 推送不会发布。发布使用 npm trusted publishing（OIDC），不需要 `NPM_TOKEN` 之类的长期 secret。
 
-发布前会校验 tag 与 `packages/ui/package.json` 的版本一致，并依次执行 `lint`、`format:check`、`typecheck`、`test`、`build`。若该版本已在 npm 上，workflow 会跳过发布并在日志与 Step Summary 中说明。通过 trusted publishing 发布时，npm 会自动生成 provenance。
+发布前会校验 tag 与 `packages/ui/package.json` 的版本一致，并依次执行 `lint`、`format:check`、`typecheck`、`test`、`build`。若该版本已在 npm 上，workflow 会跳过 npm 发布并在日志与 Step Summary 中说明。发布完成后会自动读取 `packages/ui/CHANGELOG.md` 对应版本说明创建 GitHub Release（若未匹配则自动生成 Release Notes）。通过 trusted publishing 发布时，npm 会自动生成 provenance。
 
 ### 一次性配置 trusted publisher
 
@@ -60,7 +60,7 @@ pnpm build        # 构建组件库与文档站
 5. 保存。配置后需在 2 天内完成第一次成功发布，否则该 trusted publisher 会过期，需要删掉后重建。
 6. 建议随后在 **Settings → Publishing access** 选择 “Require two-factor authentication and disallow tokens”，并撤销不再使用的 automation token。
 
-Workflow 权限为 `contents: read` 与 `id-token: write`。后者用于向 GitHub 申请 OIDC token。
+Workflow 权限为 `contents: write`（用于自动创建 GitHub Release）与 `id-token: write`（用于向 GitHub 申请 OIDC token）。
 
 ### 发布新版本
 

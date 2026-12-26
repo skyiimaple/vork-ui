@@ -2,6 +2,19 @@
 
 `vork-ui` 遵循语义化版本（SemVer），通过版本 tag 经 npm Trusted Publishing（OIDC）自动发布。完整包级记录见仓库内 `packages/ui/CHANGELOG.md`。
 
+## 1.1.3
+
+### 新增
+
+- **按钮交互动效**：`VButton` 与 `VIconButton` 新增点击按压与波纹反馈动画。
+- **浮层统一过渡动画**：为 `VModal`、`VDrawer`、`VDropdown`、`VPopover`、`VSelect`、`VCommandPalette`、`VTooltip` 与 `VToastHost` 统一补充进出场过渡动画。
+- **数据表格 `VDataTable` 升级**：重构为表头表体分离滚动并优化右上角列设置入口，新增三态排序切换（升序 / 降序 / 恢复默认）。
+
+### 优化
+
+- **数据表格 `VDataTable` 细节**：操作列默认改为左对齐并支持 `actionsAlign` 配置；优化隐藏列后的横向滚动宽度与列设置全选交互；调高表头行高以增强与数据行的层级区分。
+- **自动发版**：npm 发布 workflow 新增自动创建 GitHub Release 步骤。
+
 ## 1.1.2
 
 ### 新增

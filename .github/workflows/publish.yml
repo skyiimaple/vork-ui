@@ -6,7 +6,7 @@ on:
       - 'v*'
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 concurrency:
@@ -125,3 +125,40 @@ jobs:
           set -euo pipefail
           npm publish --access public
           echo "Published vork-ui@${{ steps.version.outputs.version }} via npm trusted publishing." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${{ steps.version.outputs.version }}"
+
+          if gh release view "$tag" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "GitHub Release ${tag} already exists; skipping." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          notes_file="$(mktemp)"
+          node -e '
+            const fs = require("fs");
+            const version = process.argv[1];
+            const lines = fs.readFileSync("packages/ui/CHANGELOG.md", "utf8").split(/\r?\n/);
+            const start = lines.findIndex((line) => line.trim() === `## ${version}`);
+            if (start !== -1) {
+              const body = [];
+              for (let i = start + 1; i < lines.length; i++) {
+                if (lines[i].startsWith("## ")) break;
+                body.push(lines[i]);
+              }
+              const text = body.join("\n").trim();
+              if (text) fs.writeFileSync(process.argv[2], text + "\n");
+            }
+          ' "$version" "$notes_file"
+
+          if [[ -s "$notes_file" ]]; then
+            gh release create "$tag" --repo "${GITHUB_REPOSITORY}" --title "vork-ui ${tag}" --notes-file "$notes_file"
+          else
+            gh release create "$tag" --repo "${GITHUB_REPOSITORY}" --title "vork-ui ${tag}" --generate-notes
+          fi
+          echo "Created GitHub Release ${tag}." >> "$GITHUB_STEP_SUMMARY"

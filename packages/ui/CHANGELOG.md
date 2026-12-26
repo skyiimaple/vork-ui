@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.3
+
+### 新增
+
+- 按钮（`VButton`）与图标按钮（`VIconButton`）新增点击按压与波纹反馈动画。
+- 弹窗、抽屉、浮层与轻提示（`VModal`、`VDrawer`、`VDropdown`、`VPopover`、`VSelect`、`VCommandPalette`、`VTooltip`、`VToastHost`）统一补充进出场过渡动画。
+- `VDataTable`：重构为表头与表体分离滚动，优化右上角列设置入口，并支持三态排序切换（升序 / 降序 / 恢复默认）。
+
+### 优化
+
+- `VDataTable`：操作列默认改为左对齐并支持 `actionsAlign` 配置；优化隐藏列后的横向滚动宽度与列设置全选交互；调高表头行高以增强与数据行的层级区分。
+- 发布流程：npm 发布完成后自动读取变更日志创建 GitHub Release。
+
 ## 1.1.2
 
 ### 新增
