@@ -94,6 +94,7 @@ const bigRows: readonly RowRecord[] = Array.from({ length: 5000 }, (_, i) => {
 const displayRows = computed(() => {
   if (empty.value) return []
   const copy = virtualMode.value ? [...bigRows] : [...rawRows]
+  if (!sortKey.value || !sortOrder.value) return copy
   copy.sort((a, b) => {
     const va = a[sortKey.value]
     const vb = b[sortKey.value]

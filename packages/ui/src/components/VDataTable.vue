@@ -25,7 +25,7 @@ export interface VTableColumnSetting {
   visible: boolean
 }
 
-export type SortOrder = 'asc' | 'desc'
+export type SortOrder = 'asc' | 'desc' | null
 export type TableDensity = 'compact' | 'default' | 'comfortable'
 export type RowRecord = Record<string, unknown>
 export type RowKeyValue = string | number
@@ -691,11 +691,19 @@ function toggleRow(key: RowKeyValue, checked: boolean) {
 
 function handleSort(column: VTableColumn) {
   if (!column.sortable) return
-  const nextOrder: SortOrder =
-    props.sortKey === column.key && props.sortOrder === 'asc' ? 'desc' : 'asc'
-  emit('update:sortKey', column.key)
-  emit('update:sortOrder', nextOrder)
-  emit('sort', { key: column.key, order: nextOrder })
+  if (props.sortKey !== column.key || !props.sortOrder) {
+    emit('update:sortKey', column.key)
+    emit('update:sortOrder', 'asc')
+    emit('sort', { key: column.key, order: 'asc' })
+  } else if (props.sortOrder === 'asc') {
+    emit('update:sortKey', column.key)
+    emit('update:sortOrder', 'desc')
+    emit('sort', { key: column.key, order: 'desc' })
+  } else {
+    emit('update:sortKey', '')
+    emit('update:sortOrder', null)
+    emit('sort', { key: '', order: null })
+  }
 }
 
 const {
@@ -812,12 +820,13 @@ defineExpose({
                   v-if="col.sortable"
                   type="button"
                   class="vk-table__sort"
+                  :class="{ 'vk-table__sort--active': sortKey === col.key && Boolean(sortOrder) }"
                   @click="handleSort(col)"
                 >
                   <span>{{ col.label }}</span>
                   <v-icon
                     :name="
-                      sortKey === col.key
+                      sortKey === col.key && sortOrder
                         ? sortOrder === 'asc'
                           ? 'arrow-up'
                           : 'arrow-down'

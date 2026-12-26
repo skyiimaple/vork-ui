@@ -60,7 +60,7 @@ import DataTableDemo from '../.vitepress/demos/DataTableDemo.vue'
 | `selectable`          | `boolean`                                                    | `false`      | 是否在首列展示复选框                                                      |
 | `selectedKeys`        | `readonly RowKeyValue[]`                                     | `[]`         | 已选中行键集合（支持 `v-model:selected-keys`）                            |
 | `sortKey`             | `string`                                                     | —            | 当前排序列 `key`（支持 `v-model:sort-key`）                               |
-| `sortOrder`           | `'asc' \| 'desc'`                                            | —            | 当前排序方向（支持 `v-model:sort-order`）                                 |
+| `sortOrder`           | `'asc' \| 'desc' \| null`                                    | —            | 当前排序方向，支持三态循环 `asc → desc → null`（默认）                    |
 | `emptyText`           | `string`                                                     | `'暂无数据'` | 空数据提示文案                                                            |
 
 ## Events
@@ -114,7 +114,7 @@ export interface VTableColumnSetting {
   visible: boolean
 }
 
-export type SortOrder = 'asc' | 'desc'
+export type SortOrder = 'asc' | 'desc' | null
 export type TableDensity = 'compact' | 'default' | 'comfortable'
 export type RowRecord = Record<string, unknown>
 export type RowKeyValue = string | number

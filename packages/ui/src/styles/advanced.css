@@ -1085,6 +1085,19 @@
   font: inherit;
   padding: 0;
   cursor: pointer;
+  transition: color 0.14s ease;
+}
+
+.vk-table__sort:hover {
+  color: var(--vk-text-primary);
+}
+
+.vk-table__sort--active {
+  color: var(--vk-accent);
+}
+
+.vk-table__sort--active:hover {
+  color: var(--vk-accent-hover);
 }
 
 /* VirtualList */

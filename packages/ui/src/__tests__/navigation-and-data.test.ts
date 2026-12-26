@@ -13,6 +13,7 @@ import {
   VTabs,
   VTextClamp,
   VTree,
+  type SortOrder,
 } from '../index'
 
 describe('Navigation and filtering components', () => {
@@ -112,7 +113,7 @@ describe('Data display, tree, and text clamp', () => {
   it('VDataTable renders rows, sorts columns, and supports row selection', async () => {
     const selected = ref<Array<string | number>>([])
     const sortKey = ref('')
-    const sortOrder = ref<'asc' | 'desc'>('asc')
+    const sortOrder = ref<SortOrder>(null)
     const wrapper = mount({
       components: { VDataTable },
       setup: () => ({
@@ -143,6 +144,16 @@ describe('Data display, tree, and text clamp', () => {
     await wrapper.find('.vk-table__sort').trigger('click')
     expect(sortKey.value).toBe('code')
     expect(sortOrder.value).toBe('asc')
+    expect(wrapper.find('.vk-table__sort').classes()).toContain('vk-table__sort--active')
+
+    await wrapper.find('.vk-table__sort').trigger('click')
+    expect(sortKey.value).toBe('code')
+    expect(sortOrder.value).toBe('desc')
+
+    await wrapper.find('.vk-table__sort').trigger('click')
+    expect(sortKey.value).toBe('')
+    expect(sortOrder.value).toBeNull()
+    expect(wrapper.find('.vk-table__sort').classes()).not.toContain('vk-table__sort--active')
 
     const checkboxes = wrapper.findAll('input[type="checkbox"]')
     await checkboxes[0]!.setValue(true)
