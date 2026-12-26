@@ -40,10 +40,13 @@ function updatePosition() {
 }
 
 async function toggle() {
-  open.value = !open.value
-  if (open.value) {
+  if (!open.value) {
+    updatePosition()
+    open.value = true
     await nextTick()
     updatePosition()
+  } else {
+    open.value = false
   }
 }
 
@@ -85,22 +88,24 @@ onUnmounted(() => {
     <slot name="trigger" :open="open" />
   </span>
   <teleport to="body">
-    <div v-if="open" ref="menuRef" class="vk-menu" role="menu" :style="menuStyle">
-      <template v-for="item in items" :key="item.key">
-        <div v-if="item.separator" class="vk-menu__sep" role="separator" />
-        <button
-          v-else
-          type="button"
-          role="menuitem"
-          class="vk-menu__item"
-          :class="{ 'vk-menu__item--danger': item.danger }"
-          :disabled="item.disabled"
-          @click="choose(item)"
-        >
-          <v-icon v-if="item.icon" :name="item.icon" :size="15" />
-          <span>{{ item.label }}</span>
-        </button>
-      </template>
-    </div>
+    <transition name="vk-popover-pop">
+      <div v-if="open" ref="menuRef" class="vk-menu" role="menu" :style="menuStyle">
+        <template v-for="item in items" :key="item.key">
+          <div v-if="item.separator" class="vk-menu__sep" role="separator" />
+          <button
+            v-else
+            type="button"
+            role="menuitem"
+            class="vk-menu__item"
+            :class="{ 'vk-menu__item--danger': item.danger }"
+            :disabled="item.disabled"
+            @click="choose(item)"
+          >
+            <v-icon v-if="item.icon" :name="item.icon" :size="15" />
+            <span>{{ item.label }}</span>
+          </button>
+        </template>
+      </div>
+    </transition>
   </teleport>
 </template>

@@ -65,30 +65,32 @@ onUnmounted(() => {
 
 <template>
   <teleport to="body">
-    <div v-if="open" class="vk-overlay-mask" @click="handleMaskClick">
-      <div
-        class="vk-modal"
-        :class="`vk-modal--${size}`"
-        :role="role"
-        aria-modal="true"
-        :aria-labelledby="title ? titleId : undefined"
-      >
-        <header v-if="title || description || closable || $slots.header" class="vk-modal__header">
-          <slot name="header">
-            <div>
-              <h3 v-if="title" :id="titleId" class="vk-modal__title">{{ title }}</h3>
-              <p v-if="description" class="vk-modal__desc">{{ description }}</p>
-            </div>
-          </slot>
-          <v-icon-button v-if="closable" icon="x" label="关闭弹窗" size="sm" @click="close" />
-        </header>
-        <div class="vk-modal__body">
-          <slot />
+    <transition name="vk-modal-fade">
+      <div v-if="open" class="vk-overlay-mask" @click="handleMaskClick">
+        <div
+          class="vk-modal"
+          :class="`vk-modal--${size}`"
+          :role="role"
+          aria-modal="true"
+          :aria-labelledby="title ? titleId : undefined"
+        >
+          <header v-if="title || description || closable || $slots.header" class="vk-modal__header">
+            <slot name="header">
+              <div>
+                <h3 v-if="title" :id="titleId" class="vk-modal__title">{{ title }}</h3>
+                <p v-if="description" class="vk-modal__desc">{{ description }}</p>
+              </div>
+            </slot>
+            <v-icon-button v-if="closable" icon="x" label="关闭弹窗" size="sm" @click="close" />
+          </header>
+          <div class="vk-modal__body">
+            <slot />
+          </div>
+          <footer v-if="$slots.footer" class="vk-modal__footer">
+            <slot name="footer" />
+          </footer>
         </div>
-        <footer v-if="$slots.footer" class="vk-modal__footer">
-          <slot name="footer" />
-        </footer>
       </div>
-    </div>
+    </transition>
   </teleport>
 </template>

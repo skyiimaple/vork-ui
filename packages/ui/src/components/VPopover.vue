@@ -54,6 +54,7 @@ function updatePosition() {
 }
 
 async function openPanel() {
+  updatePosition()
   setOpen(true)
   await nextTick()
   updatePosition()
@@ -123,16 +124,18 @@ onUnmounted(() => {
     <slot name="trigger" :open="isOpen" />
   </span>
   <teleport to="body">
-    <div
-      v-if="isOpen"
-      ref="panelRef"
-      class="vk-popover"
-      :style="panelStyle"
-      role="dialog"
-      @mouseenter="handleMouseEnter"
-      @mouseleave="handleMouseLeave"
-    >
-      <slot :close="closePanel" />
-    </div>
+    <transition name="vk-popover-pop">
+      <div
+        v-if="isOpen"
+        ref="panelRef"
+        class="vk-popover"
+        :style="panelStyle"
+        role="dialog"
+        @mouseenter="handleMouseEnter"
+        @mouseleave="handleMouseLeave"
+      >
+        <slot :close="closePanel" />
+      </div>
+    </transition>
   </teleport>
 </template>

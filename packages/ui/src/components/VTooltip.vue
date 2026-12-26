@@ -18,10 +18,7 @@ const triggerRef = ref<HTMLElement | null>(null)
 const visible = ref(false)
 const tipStyle = ref<Record<string, string>>({})
 
-async function show() {
-  if (props.disabled || !props.content) return
-  visible.value = true
-  await nextTick()
+function updateTipPosition() {
   const el = triggerRef.value
   if (!el || typeof window === 'undefined') return
   const rect = el.getBoundingClientRect()
@@ -52,6 +49,14 @@ async function show() {
   }
 }
 
+async function show() {
+  if (props.disabled || !props.content) return
+  updateTipPosition()
+  visible.value = true
+  await nextTick()
+  updateTipPosition()
+}
+
 function hide() {
   visible.value = false
 }
@@ -70,10 +75,12 @@ function hide() {
     <slot />
   </span>
   <teleport to="body">
-    <div v-if="visible" role="tooltip" class="vk-tooltip" :style="tipStyle">
-      <span>{{ content }}</span>
-      <span v-if="detail" style="opacity: 0.78; font-weight: 400">{{ detail }}</span>
-      <kbd v-if="shortcut" class="vk-tooltip__kbd">{{ shortcut }}</kbd>
-    </div>
+    <transition name="vk-tooltip-fade">
+      <div v-if="visible" role="tooltip" class="vk-tooltip" :style="tipStyle">
+        <span>{{ content }}</span>
+        <span v-if="detail" style="opacity: 0.78; font-weight: 400">{{ detail }}</span>
+        <kbd v-if="shortcut" class="vk-tooltip__kbd">{{ shortcut }}</kbd>
+      </div>
+    </transition>
   </teleport>
 </template>

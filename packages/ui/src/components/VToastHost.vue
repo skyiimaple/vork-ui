@@ -23,7 +23,13 @@ const toneIcons: Record<ToastTone, string> = {
 
 <template>
   <teleport to="body">
-    <div class="vk-toast-host" :class="`vk-toast-host--${position}`" aria-live="polite">
+    <transition-group
+      name="vk-toast-slide"
+      tag="div"
+      class="vk-toast-host"
+      :class="`vk-toast-host--${position}`"
+      aria-live="polite"
+    >
       <div
         v-for="item in items"
         :key="item.id"
@@ -42,6 +48,6 @@ const toneIcons: Record<ToastTone, string> = {
         </div>
         <v-icon-button icon="x" label="关闭提示" size="sm" @click="dismiss(item.id)" />
       </div>
-    </div>
+    </transition-group>
   </teleport>
 </template>

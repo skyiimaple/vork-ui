@@ -134,54 +134,56 @@ onUnmounted(() => {
 
 <template>
   <teleport to="body">
-    <div
-      v-if="isOpen"
-      class="vk-overlay-mask"
-      @click="$event.target === $event.currentTarget && setOpen(false)"
-    >
-      <div class="vk-modal vk-modal--md" role="dialog" aria-modal="true" aria-label="命令面板">
-        <div class="vk-command__search">
-          <v-input
-            ref="searchRef"
-            v-model="query"
-            prefix-icon="search"
-            :placeholder="placeholder"
-            clearable
-          />
-        </div>
-        <div class="vk-command__list" role="listbox">
-          <template v-if="grouped.length">
-            <div v-for="[groupName, entries] in grouped" :key="groupName">
-              <div class="vk-command__group">{{ groupName }}</div>
-              <button
-                v-for="entry in entries"
-                :key="entry.item.id"
-                type="button"
-                role="option"
-                class="vk-command__item"
-                :class="{ 'vk-command__item--active': entry.flatIndex === activeIndex }"
-                :aria-selected="entry.flatIndex === activeIndex"
-                @click="selectItem(entry.item)"
-              >
-                <span style="display: inline-flex; align-items: center; gap: 8px; min-width: 0">
-                  <v-icon v-if="entry.item.icon" :name="entry.item.icon" :size="15" />
-                  <span>{{ entry.item.label }}</span>
-                  <span
-                    v-if="entry.item.description"
-                    style="color: var(--vk-text-muted); font-size: 12px"
-                  >
-                    {{ entry.item.description }}
+    <transition name="vk-modal-fade">
+      <div
+        v-if="isOpen"
+        class="vk-overlay-mask"
+        @click="$event.target === $event.currentTarget && setOpen(false)"
+      >
+        <div class="vk-modal vk-modal--md" role="dialog" aria-modal="true" aria-label="命令面板">
+          <div class="vk-command__search">
+            <v-input
+              ref="searchRef"
+              v-model="query"
+              prefix-icon="search"
+              :placeholder="placeholder"
+              clearable
+            />
+          </div>
+          <div class="vk-command__list" role="listbox">
+            <template v-if="grouped.length">
+              <div v-for="[groupName, entries] in grouped" :key="groupName">
+                <div class="vk-command__group">{{ groupName }}</div>
+                <button
+                  v-for="entry in entries"
+                  :key="entry.item.id"
+                  type="button"
+                  role="option"
+                  class="vk-command__item"
+                  :class="{ 'vk-command__item--active': entry.flatIndex === activeIndex }"
+                  :aria-selected="entry.flatIndex === activeIndex"
+                  @click="selectItem(entry.item)"
+                >
+                  <span style="display: inline-flex; align-items: center; gap: 8px; min-width: 0">
+                    <v-icon v-if="entry.item.icon" :name="entry.item.icon" :size="15" />
+                    <span>{{ entry.item.label }}</span>
+                    <span
+                      v-if="entry.item.description"
+                      style="color: var(--vk-text-muted); font-size: 12px"
+                    >
+                      {{ entry.item.description }}
+                    </span>
                   </span>
-                </span>
-                <kbd v-if="entry.item.shortcut" class="vk-tooltip__kbd">
-                  {{ entry.item.shortcut }}
-                </kbd>
-              </button>
-            </div>
-          </template>
-          <div v-else class="vk-select__empty">{{ emptyText }}</div>
+                  <kbd v-if="entry.item.shortcut" class="vk-tooltip__kbd">
+                    {{ entry.item.shortcut }}
+                  </kbd>
+                </button>
+              </div>
+            </template>
+            <div v-else class="vk-select__empty">{{ emptyText }}</div>
+          </div>
         </div>
       </div>
-    </div>
+    </transition>
   </teleport>
 </template>

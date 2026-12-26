@@ -1626,6 +1626,133 @@
   border-color: var(--vk-danger);
 }
 
+/* Unified Overlay Enter/Leave Transitions */
+.vk-modal-fade-enter-active,
+.vk-modal-fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+
+.vk-modal-fade-enter-active .vk-modal {
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vk-modal-fade-leave-active .vk-modal {
+  transition:
+    transform 0.14s ease-in,
+    opacity 0.14s ease-in;
+}
+
+.vk-modal-fade-enter-from,
+.vk-modal-fade-leave-to {
+  opacity: 0;
+}
+
+.vk-modal-fade-enter-from .vk-modal,
+.vk-modal-fade-leave-to .vk-modal {
+  opacity: 0;
+  transform: translateY(8px) scale(0.96);
+}
+
+.vk-drawer-slide-enter-active,
+.vk-drawer-slide-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.vk-drawer-slide-enter-active .vk-drawer {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vk-drawer-slide-leave-active .vk-drawer {
+  transition: transform 0.18s ease-in;
+}
+
+.vk-drawer-slide-enter-from,
+.vk-drawer-slide-leave-to {
+  opacity: 0;
+}
+
+.vk-drawer-slide-enter-from .vk-drawer,
+.vk-drawer-slide-leave-to .vk-drawer {
+  transform: translateX(100%);
+}
+
+.vk-drawer-slide-enter-from .vk-drawer--left,
+.vk-drawer-slide-leave-to .vk-drawer--left {
+  transform: translateX(-100%);
+}
+
+.vk-popover-pop-enter-active {
+  transition:
+    opacity 0.14s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.14s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vk-popover-pop-leave-active {
+  transition:
+    opacity 0.1s ease-in,
+    transform 0.1s ease-in;
+}
+
+.vk-popover-pop-enter-from,
+.vk-popover-pop-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.98);
+}
+
+.vk-tooltip-fade-enter-active,
+.vk-tooltip-fade-leave-active {
+  transition: opacity 0.12s ease;
+}
+
+.vk-tooltip-fade-enter-from,
+.vk-tooltip-fade-leave-to {
+  opacity: 0;
+}
+
+.vk-toast-slide-enter-active {
+  transition:
+    opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vk-toast-slide-leave-active {
+  transition:
+    opacity 0.16s ease-in,
+    transform 0.16s ease-in;
+}
+
+.vk-toast-slide-move {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vk-toast-slide-enter-from,
+.vk-toast-slide-leave-to {
+  opacity: 0;
+  transform: translateX(20px) scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vk-modal-fade-enter-active,
+  .vk-modal-fade-leave-active,
+  .vk-modal-fade-enter-active .vk-modal,
+  .vk-modal-fade-leave-active .vk-modal,
+  .vk-drawer-slide-enter-active,
+  .vk-drawer-slide-leave-active,
+  .vk-drawer-slide-enter-active .vk-drawer,
+  .vk-drawer-slide-leave-active .vk-drawer,
+  .vk-popover-pop-enter-active,
+  .vk-popover-pop-leave-active,
+  .vk-tooltip-fade-enter-active,
+  .vk-tooltip-fade-leave-active,
+  .vk-toast-slide-enter-active,
+  .vk-toast-slide-leave-active,
+  .vk-toast-slide-move {
+    transition: none;
+  }
+}
+
 /* Like Button */
 @keyframes vk-like-pop {
   0% {

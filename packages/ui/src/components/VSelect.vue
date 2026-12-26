@@ -94,10 +94,11 @@ function updatePosition() {
 
 async function openDropdown() {
   if (props.disabled) return
-  open.value = true
   query.value = ''
   const selectedIdx = filteredOptions.value.findIndex((o) => o.value === props.modelValue)
   activeIndex.value = selectedIdx >= 0 ? selectedIdx : 0
+  updatePosition()
+  open.value = true
   await nextTick()
   updatePosition()
 }
@@ -219,43 +220,45 @@ onUnmounted(() => {
     </button>
 
     <teleport to="body">
-      <div
-        v-if="open"
-        ref="dropdownRef"
-        class="vk-select__dropdown"
-        :style="dropdownStyle"
-        @keydown="handleKeydown"
-      >
-        <v-input
-          v-if="searchable"
-          v-model="query"
-          size="sm"
-          prefix-icon="search"
-          placeholder="筛选选项…"
-          clearable
-        />
-        <div role="listbox" class="vk-select__list">
-          <button
-            v-for="(option, index) in filteredOptions"
-            :key="String(option.value)"
-            type="button"
-            role="option"
-            class="vk-select__option"
-            :class="{
-              'vk-select__option--selected': option.value === modelValue,
-              'vk-select__option--active': index === activeIndex,
-            }"
-            :aria-selected="option.value === modelValue"
-            :disabled="option.disabled"
-            @click="selectOption(option)"
-            @keydown.enter.prevent.stop="selectOption(option)"
-          >
-            <span>{{ option.label }}</span>
-            <v-icon v-if="option.value === modelValue" name="check" :size="14" />
-          </button>
-          <div v-if="!filteredOptions.length" class="vk-select__empty">{{ emptyText }}</div>
+      <transition name="vk-popover-pop">
+        <div
+          v-if="open"
+          ref="dropdownRef"
+          class="vk-select__dropdown"
+          :style="dropdownStyle"
+          @keydown="handleKeydown"
+        >
+          <v-input
+            v-if="searchable"
+            v-model="query"
+            size="sm"
+            prefix-icon="search"
+            placeholder="筛选选项…"
+            clearable
+          />
+          <div role="listbox" class="vk-select__list">
+            <button
+              v-for="(option, index) in filteredOptions"
+              :key="String(option.value)"
+              type="button"
+              role="option"
+              class="vk-select__option"
+              :class="{
+                'vk-select__option--selected': option.value === modelValue,
+                'vk-select__option--active': index === activeIndex,
+              }"
+              :aria-selected="option.value === modelValue"
+              :disabled="option.disabled"
+              @click="selectOption(option)"
+              @keydown.enter.prevent.stop="selectOption(option)"
+            >
+              <span>{{ option.label }}</span>
+              <v-icon v-if="option.value === modelValue" name="check" :size="14" />
+            </button>
+            <div v-if="!filteredOptions.length" class="vk-select__empty">{{ emptyText }}</div>
+          </div>
         </div>
-      </div>
+      </transition>
     </teleport>
   </div>
 </template>

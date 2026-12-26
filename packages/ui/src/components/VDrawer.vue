@@ -61,35 +61,37 @@ onUnmounted(() => {
 
 <template>
   <teleport to="body">
-    <div
-      v-if="open"
-      class="vk-drawer-mask"
-      :class="`vk-drawer-mask--${side}`"
-      @click="handleMaskClick"
-    >
-      <aside
-        class="vk-drawer"
-        :class="[`vk-drawer--${size}`, { 'vk-drawer--left': side === 'left' }]"
-        role="dialog"
-        aria-modal="true"
-        :aria-labelledby="title ? titleId : undefined"
+    <transition name="vk-drawer-slide">
+      <div
+        v-if="open"
+        class="vk-drawer-mask"
+        :class="`vk-drawer-mask--${side}`"
+        @click="handleMaskClick"
       >
-        <header v-if="title || description || closable || $slots.header" class="vk-modal__header">
-          <slot name="header">
-            <div>
-              <h3 v-if="title" :id="titleId" class="vk-modal__title">{{ title }}</h3>
-              <p v-if="description" class="vk-modal__desc">{{ description }}</p>
-            </div>
-          </slot>
-          <v-icon-button v-if="closable" icon="x" label="关闭抽屉" size="sm" @click="close" />
-        </header>
-        <div class="vk-modal__body">
-          <slot />
-        </div>
-        <footer v-if="$slots.footer" class="vk-modal__footer">
-          <slot name="footer" />
-        </footer>
-      </aside>
-    </div>
+        <aside
+          class="vk-drawer"
+          :class="[`vk-drawer--${size}`, { 'vk-drawer--left': side === 'left' }]"
+          role="dialog"
+          aria-modal="true"
+          :aria-labelledby="title ? titleId : undefined"
+        >
+          <header v-if="title || description || closable || $slots.header" class="vk-modal__header">
+            <slot name="header">
+              <div>
+                <h3 v-if="title" :id="titleId" class="vk-modal__title">{{ title }}</h3>
+                <p v-if="description" class="vk-modal__desc">{{ description }}</p>
+              </div>
+            </slot>
+            <v-icon-button v-if="closable" icon="x" label="关闭抽屉" size="sm" @click="close" />
+          </header>
+          <div class="vk-modal__body">
+            <slot />
+          </div>
+          <footer v-if="$slots.footer" class="vk-modal__footer">
+            <slot name="footer" />
+          </footer>
+        </aside>
+      </div>
+    </transition>
   </teleport>
 </template>
