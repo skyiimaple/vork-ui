@@ -211,6 +211,32 @@ export const MOTION_ICONS = {
   <line class="vk-sf-2" x1="3" y1="12" x2="21" y2="12" stroke="var(--vk-violet, currentColor)" stroke-width="2.2" />
   <line class="vk-sf-3" x1="3" y1="17" x2="21" y2="17" stroke="var(--vk-info, currentColor)" stroke-width="2.2" />
 </svg>`,
+
+  'like-burst': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <style>
+    @keyframes vkLikeBeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.18); }
+      55% { transform: scale(0.95); }
+      75% { transform: scale(1.06); }
+    }
+    @keyframes vkLikeRay {
+      0% { opacity: 0; transform: scale(0.6); }
+      35% { opacity: 1; transform: scale(1.05); }
+      100% { opacity: 0; transform: scale(1.25); }
+    }
+    .vk-lb-heart { transform-origin: 12px 13px; animation: vkLikeBeat 1.8s ease-in-out infinite; }
+    .vk-lb-rays { transform-origin: 12px 13px; animation: vkLikeRay 1.8s ease-out infinite; }
+  </style>
+  <g class="vk-lb-rays" stroke="var(--vk-accent, #f97316)" stroke-width="1.7" stroke-linecap="round">
+    <line x1="12" y1="2.5" x2="12" y2="4.5" />
+    <line x1="5" y1="5.5" x2="6.4" y2="6.9" />
+    <line x1="19" y1="5.5" x2="17.6" y2="6.9" />
+    <line x1="3" y1="12" x2="5" y2="12" />
+    <line x1="19" y1="12" x2="21" y2="12" />
+  </g>
+  <path class="vk-lb-heart" d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" stroke="var(--vk-danger, #dc2626)" stroke-width="1.8" stroke-linejoin="round" fill="var(--vk-danger-soft, rgba(220,38,38,0.16))" />
+</svg>`,
 } as const satisfies Record<string, string>
 
 export type MotionIconName = keyof typeof MOTION_ICONS
