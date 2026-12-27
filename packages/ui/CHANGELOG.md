@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.5
+
+### 新增
+
+- 新增 `VAiMessageList` AI 对话消息列表组件，统一管理消息渲染与自动滚动体验。
+
+### 优化
+
+- 优化 `VAiBubble`、`VAiComposer`、`VAiModelPicker` 交互细节与 `ai.css` 样式，并补充对应单元测试。
+
 ## 1.1.4
 
 ### 新增
