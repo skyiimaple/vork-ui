@@ -7,6 +7,7 @@ import {
   VAiBubble,
   VAiComposer,
   VAiConversations,
+  VAiMessageList,
   VAiModelPicker,
   VAiPrompts,
   VAiSources,
@@ -287,5 +288,46 @@ describe('AI components and useAiStream', () => {
     await pending
     expect(stream.status.value).toBe('aborted')
     expect(stream.content.value).toBe('片段1')
+  })
+
+  it('supports VAiBubble borderless, VAiModelPicker ghost, VAiComposer upload, and VAiMessageList jump button', async () => {
+    const bubble = mount(VAiBubble, {
+      props: { role: 'assistant', variant: 'borderless', content: '无边框正文' },
+    })
+    expect(bubble.classes()).toContain('vk-ai-bubble--borderless')
+
+    const picker = mount(VAiModelPicker, {
+      props: {
+        modelValue: 'm1',
+        variant: 'ghost',
+        models: [{ id: 'm1', label: 'Gemini Neon', provider: 'Google' }],
+      },
+    })
+    expect(picker.find('button.vk-ai-model-trigger').classes()).toContain(
+      'vk-ai-model-trigger--ghost',
+    )
+
+    const composer = mount(VAiComposer, {
+      props: { modelValue: '', showUpload: true },
+    })
+    expect(composer.find('.vk-ai-composer__upload-btn').exists()).toBe(true)
+
+    const list = mount(VAiMessageList, {
+      props: { scrollTrigger: 1, threshold: 40 },
+      slots: { default: '<div class="msg">Hello</div>' },
+    })
+    await nextTick()
+    const viewport = list.find('.vk-ai-messages__viewport').element as HTMLDivElement
+    Object.defineProperty(viewport, 'scrollHeight', { value: 1000, configurable: true })
+    Object.defineProperty(viewport, 'clientHeight', { value: 400, configurable: true })
+    viewport.scrollTop = 100
+    await list.find('.vk-ai-messages__viewport').trigger('scroll')
+    await nextTick()
+    expect(list.find('.vk-ai-messages__jump').exists()).toBe(true)
+
+    await list.setProps({ scrollTrigger: 2 })
+    await nextTick()
+    await nextTick()
+    expect(list.find('.vk-ai-messages__jump').text()).toContain('1 条新消息')
   })
 })

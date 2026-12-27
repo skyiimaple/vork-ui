@@ -20,6 +20,10 @@ export interface VAiComposerProps {
   submitOnEnter?: boolean
   allowEmptySubmit?: boolean
   attachments?: readonly VAiAttachment[]
+  showUpload?: boolean
+  accept?: string
+  multiple?: boolean
+  uploadLabel?: string
   sendLabel?: string
   stopLabel?: string
 }
@@ -33,6 +37,9 @@ const props = withDefaults(defineProps<VAiComposerProps>(), {
   submitOnEnter: true,
   allowEmptySubmit: false,
   attachments: () => [],
+  showUpload: false,
+  multiple: true,
+  uploadLabel: '添加附件',
   sendLabel: '发送',
   stopLabel: '停止',
 })
@@ -42,9 +49,25 @@ const emit = defineEmits<{
   submit: [value: string]
   stop: []
   removeAttachment: [id: string]
+  selectFiles: [files: File[]]
 }>()
 
 const composing = ref(false)
+const fileInputRef = ref<HTMLInputElement | null>(null)
+
+function triggerFileUpload() {
+  if (props.disabled) return
+  fileInputRef.value?.click()
+}
+
+function handleFileChange(event: Event) {
+  const input = event.target as HTMLInputElement
+  const files = input.files ? Array.from(input.files) : []
+  if (files.length > 0) {
+    emit('selectFiles', files)
+  }
+  input.value = ''
+}
 
 const canSubmit = computed(() => {
   if (props.disabled || props.streaming) return false
@@ -116,6 +139,27 @@ function onKeydown(event: KeyboardEvent) {
 
     <div class="vk-ai-composer__toolbar">
       <div class="vk-ai-composer__tools-left">
+        <template v-if="showUpload">
+          <input
+            ref="fileInputRef"
+            type="file"
+            class="vk-ai-composer__file-input"
+            :accept="accept"
+            :multiple="multiple"
+            :disabled="disabled"
+            @change="handleFileChange"
+          />
+          <button
+            type="button"
+            class="vk-ai-composer__upload-btn"
+            :disabled="disabled"
+            :aria-label="uploadLabel"
+            :title="uploadLabel"
+            @click="triggerFileUpload"
+          >
+            <v-icon name="plus" :size="16" />
+          </button>
+        </template>
         <slot name="toolbar-left" />
       </div>
 

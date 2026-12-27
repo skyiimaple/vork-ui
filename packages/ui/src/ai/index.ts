@@ -1,5 +1,14 @@
 export { default as VAiBubble } from './VAiBubble.vue'
-export type { AiBubbleAlign, AiBubbleStatus, AiMessageRole, VAiBubbleProps } from './VAiBubble.vue'
+export type {
+  AiBubbleAlign,
+  AiBubbleStatus,
+  AiBubbleVariant,
+  AiMessageRole,
+  VAiBubbleProps,
+} from './VAiBubble.vue'
+
+export { default as VAiMessageList } from './VAiMessageList.vue'
+export type { VAiMessageListProps } from './VAiMessageList.vue'
 
 export { default as VAiThinking } from './VAiThinking.vue'
 export type { AiThinkingStatus, VAiThinkingProps } from './VAiThinking.vue'
@@ -28,7 +37,11 @@ export { default as VAiConversations } from './VAiConversations.vue'
 export type { VAiConversationItem, VAiConversationsProps } from './VAiConversations.vue'
 
 export { default as VAiModelPicker } from './VAiModelPicker.vue'
-export type { VAiModelOption, VAiModelPickerProps } from './VAiModelPicker.vue'
+export type {
+  AiModelPickerVariant,
+  VAiModelOption,
+  VAiModelPickerProps,
+} from './VAiModelPicker.vue'
 
 export { default as VAiModelSettings } from './VAiModelSettings.vue'
 export type { VAiModelSettingsProps } from './VAiModelSettings.vue'

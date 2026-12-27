@@ -14,6 +14,8 @@ export interface VAiModelOption {
   disabled?: boolean
 }
 
+export type AiModelPickerVariant = 'default' | 'ghost'
+
 export interface VAiModelPickerProps {
   modelValue?: string | null
   models: readonly VAiModelOption[]
@@ -21,6 +23,9 @@ export interface VAiModelPickerProps {
   searchable?: boolean
   disabled?: boolean
   size?: 'sm' | 'md'
+  variant?: AiModelPickerVariant
+  showIcon?: boolean
+  showProvider?: boolean
   emptyText?: string
 }
 
@@ -30,8 +35,13 @@ const props = withDefaults(defineProps<VAiModelPickerProps>(), {
   searchable: true,
   disabled: false,
   size: 'md',
+  variant: 'default',
+  showIcon: undefined,
+  showProvider: true,
   emptyText: '暂无匹配模型',
 })
+
+const effectiveShowIcon = computed(() => props.showIcon ?? props.variant !== 'ghost')
 
 const emit = defineEmits<{
   'update:modelValue': [id: string]
@@ -154,20 +164,24 @@ onUnmounted(() => {
     ref="triggerRef"
     type="button"
     class="vk-ai-model-trigger"
-    :class="`vk-ai-model-trigger--${size}`"
+    :class="[`vk-ai-model-trigger--${size}`, `vk-ai-model-trigger--${variant}`]"
     :disabled="disabled"
     :aria-expanded="open"
     aria-haspopup="listbox"
     @click="toggleOpen"
   >
     <span class="vk-ai-model-trigger__lead">
-      <v-icon name="sparkles" :size="14" />
+      <v-icon v-if="effectiveShowIcon" name="sparkles" :size="14" />
       <span class="vk-ai-model-trigger__label">{{ selectedModel?.label || placeholder }}</span>
-      <span v-if="selectedModel?.provider" class="vk-ai-model-trigger__provider">
+      <span v-if="showProvider && selectedModel?.provider" class="vk-ai-model-trigger__provider">
         {{ selectedModel.provider }}
       </span>
     </span>
-    <v-icon name="chevrons-up-down" :size="14" class="vk-ai-muted" />
+    <v-icon
+      :name="variant === 'ghost' ? 'chevron-down' : 'chevrons-up-down'"
+      :size="14"
+      class="vk-ai-muted"
+    />
   </button>
 
   <teleport to="body">

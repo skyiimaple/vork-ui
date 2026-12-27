@@ -9,7 +9,7 @@
 .vk-ai-bubble {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 10px;
   width: 100%;
   font-family: var(--vk-font-sans);
 }
@@ -55,7 +55,8 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .vk-ai-bubble--right .vk-ai-bubble__main {
@@ -65,9 +66,14 @@
 .vk-ai-bubble__header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   font-size: 12px;
+  line-height: 1.25;
   color: var(--vk-text-secondary);
+}
+
+.vk-ai-bubble--right .vk-ai-bubble__header {
+  flex-direction: row-reverse;
 }
 
 .vk-ai-bubble__name {
@@ -82,13 +88,13 @@
 
 .vk-ai-bubble__surface {
   max-width: 100%;
-  padding: 12px 15px;
+  padding: 9px 13px;
   border-radius: var(--vk-radius-lg);
   border: 1px solid var(--vk-border);
   background: var(--vk-bg-surface);
   color: var(--vk-text-primary);
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.55;
   box-shadow: var(--vk-shadow-xs);
   word-break: break-word;
 }
@@ -109,6 +115,15 @@
   background: var(--vk-bg-elevated);
   font-family: var(--vk-font-mono);
   font-size: 13px;
+}
+
+.vk-ai-bubble--borderless .vk-ai-bubble__surface {
+  width: 100%;
+  padding: 2px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .vk-ai-bubble--error .vk-ai-bubble__surface {
@@ -165,6 +180,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+.vk-ai-bubble--right .vk-ai-bubble__footer {
+  justify-content: flex-end;
 }
 
 /* VAiThinking */
@@ -646,6 +665,37 @@
   flex-wrap: wrap;
 }
 
+.vk-ai-composer__file-input {
+  display: none;
+}
+
+.vk-ai-composer__upload-btn {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--vk-radius-sm);
+  background: transparent;
+  color: var(--vk-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.vk-ai-composer__upload-btn:hover:not(:disabled) {
+  background: var(--vk-bg-hover);
+  color: var(--vk-text-primary);
+}
+
+.vk-ai-composer__upload-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 .vk-ai-composer__count {
   font-family: var(--vk-font-mono);
   font-size: 11px;
@@ -889,8 +939,97 @@
   font-size: 13px;
 }
 
+.vk-ai-model-trigger--ghost {
+  border-color: transparent;
+  background: transparent;
+  padding: 0 8px;
+  gap: 5px;
+}
+
+.vk-ai-model-trigger--ghost.vk-ai-model-trigger--sm {
+  height: 28px;
+  padding: 0 8px;
+}
+
 .vk-ai-model-trigger:hover:not(:disabled) {
   border-color: var(--vk-border-strong);
+}
+
+.vk-ai-model-trigger--ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--vk-bg-hover);
+}
+
+/* VAiMessageList */
+.vk-ai-messages {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vk-ai-messages__viewport {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-right: 4px;
+}
+
+.vk-ai-messages__jump {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  z-index: 6;
+  min-width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid var(--vk-border);
+  border-radius: var(--vk-radius-full);
+  background: var(--vk-bg-surface);
+  color: var(--vk-text-primary);
+  box-shadow: var(--vk-shadow-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition:
+    transform 0.16s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.vk-ai-messages__jump--pill {
+  padding: 0 12px;
+}
+
+.vk-ai-messages__jump:hover {
+  border-color: var(--vk-border-strong);
+  background: var(--vk-bg-elevated);
+  transform: translateX(-50%) translateY(-1px);
+}
+
+.vk-ai-messages__jump-label {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.vk-ai-jump-fade-enter-active,
+.vk-ai-jump-fade-leave-active {
+  transition:
+    opacity 0.16s ease,
+    transform 0.16s ease;
+}
+
+.vk-ai-jump-fade-enter-from,
+.vk-ai-jump-fade-leave-to {
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
 }
 
 .vk-ai-model-trigger:disabled {

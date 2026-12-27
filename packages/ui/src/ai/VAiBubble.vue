@@ -5,6 +5,7 @@ import VIcon from '../icons/VIcon.vue'
 export type AiMessageRole = 'user' | 'assistant' | 'system' | 'tool'
 export type AiBubbleStatus = 'idle' | 'streaming' | 'done' | 'error' | 'interrupted'
 export type AiBubbleAlign = 'auto' | 'left' | 'right'
+export type AiBubbleVariant = 'card' | 'borderless'
 
 export interface VAiBubbleProps {
   role?: AiMessageRole
@@ -15,6 +16,7 @@ export interface VAiBubbleProps {
   status?: AiBubbleStatus
   errorText?: string
   align?: AiBubbleAlign
+  variant?: AiBubbleVariant
   maxWidth?: string
 }
 
@@ -23,6 +25,7 @@ const props = withDefaults(defineProps<VAiBubbleProps>(), {
   content: '',
   status: 'done',
   align: 'auto',
+  variant: 'card',
   maxWidth: '100%',
 })
 
@@ -54,7 +57,10 @@ const resolvedName = computed(() => {
     :class="[
       `vk-ai-bubble--${role}`,
       `vk-ai-bubble--${resolvedAlign}`,
-      { 'vk-ai-bubble--error': status === 'error' },
+      {
+        'vk-ai-bubble--borderless': variant === 'borderless',
+        'vk-ai-bubble--error': status === 'error',
+      },
     ]"
   >
     <div class="vk-ai-bubble__avatar">
