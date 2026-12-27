@@ -1,5 +1,5 @@
 import { mount } from '@vue/test-utils'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   MOTION_ICONS,
   STATIC_ICONS,
@@ -7,6 +7,7 @@ import {
   VMotionSvg,
   clearRegisteredIcons,
   hasIcon,
+  loadRemoteIcons,
   registerIcons,
   resolveIcon,
   unregisterIcon,
@@ -98,5 +99,35 @@ describe('built-in zero-dependency SVG icon system', () => {
     })
     expect(motionWrapper.html()).toContain('<circle')
     expect(motionWrapper.html()).not.toContain('<script')
+  })
+
+  it('loads and registers remote icons from manifest envelope with ETag cache', async () => {
+    const mockFetch = vi.fn().mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      json: async () => ({
+        code: 0,
+        data: {
+          version: 'v-remote-1',
+          count: 1,
+          items: [
+            {
+              name: 'remote-spark',
+              kind: 'motion',
+              svg: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" /></svg>',
+            },
+          ],
+        },
+      }),
+    })
+
+    const manifest = await loadRemoteIcons('/api/v1/files/icons/manifest', {
+      fetch: mockFetch as unknown as typeof fetch,
+      cacheKey: false,
+    })
+
+    expect(manifest.version).toBe('v-remote-1')
+    expect(hasIcon('remote-spark')).toBe(true)
+    expect(resolveIcon('remote-spark')?.kind).toBe('markup')
   })
 })

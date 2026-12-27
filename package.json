@@ -15,6 +15,7 @@
     "lint": "pnpm -r lint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "icons:promote": "node packages/ui/scripts/promote-icons.mjs",
     "prepare": "husky",
     "commitlint": "commitlint"
   },

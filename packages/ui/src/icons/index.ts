@@ -13,4 +13,11 @@ export {
   type RegisteredIconEntry,
   type ResolvedIcon,
 } from './registry'
+export {
+  loadRemoteIcons,
+  type LoadRemoteIconsOptions,
+  type RemoteIconItem,
+  type RemoteIconKind,
+  type RemoteIconManifest,
+} from './remote'
 export { sanitizeSvgMarkup, type SanitizeSvgOptions } from './svg-sanitizer'
