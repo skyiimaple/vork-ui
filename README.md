@@ -1,85 +1,89 @@
 # vork-ui
 
-[![npm version](https://img.shields.io/npm/v/vork-ui?color=f97316)](https://www.npmjs.com/package/vork-ui)
-[![npm downloads](https://img.shields.io/npm/dm/vork-ui?color=f97316)](https://www.npmjs.com/package/vork-ui)
-[![license](https://img.shields.io/npm/l/vork-ui)](./LICENSE)
+简体中文 | [English](./README.en.md)
 
-零依赖的 Vue 3 组件库：亮暗双主题设计令牌、可折叠应用壳层、AI 对话组件，内置静态与动效 SVG 图标。
+[![npm version](https://img.shields.io/npm/v/vork-ui?color=f97316)](https://www.npmjs.com/package/vork-ui) [![npm downloads](https://img.shields.io/npm/dm/vork-ui?color=f97316)](https://www.npmjs.com/package/vork-ui) [![license](https://img.shields.io/npm/l/vork-ui)](./LICENSE)
 
-![vork-ui 架构图](./docs/architecture.svg)
+零第三方运行时依赖的 Vue 3 UI 组件库（pnpm Monorepo）：内置 Warm Studio × Obsidian 双主题设计令牌、可折叠应用壳层（`VAppShell`）、AI / Agent 对话套件、工作区基础组件，以及静态与动效 SVG 图标体系。
 
-- 文档与在线演示：<https://ui.vorkweb.cn>
-- npm 包：[`vork-ui`](https://www.npmjs.com/package/vork-ui)
-- 使用说明：[`packages/ui/README.md`](./packages/ui/README.md)
+- **在线文档与演示**：<https://ui.vorkweb.cn>
+- **npm 包**：[`vork-ui`](https://www.npmjs.com/package/vork-ui)（使用说明见 [`packages/ui/README.md`](./packages/ui/README.md)）
+- **运行要求**：Node.js `>= 22.12.0` / pnpm `10.33.3` / Vue `>= 3.5.0`
+
+## 核心特性
+
+- **零第三方运行时依赖**：仅依赖 `vue >= 3.5.0`，开箱即用且支持 Tree-shaking 按需引入。
+- **双主题设计令牌**：基于 `--vk-*` CSS 变量体系，内置亮暗双主题与 `useTheme()` 管理能力，统一适配管理后台、博客、工具站与协同工作台。
+- **60 个组件 + 6 个组合式函数**：覆盖应用壳层、表单、数据表格与虚拟滚动、浮层反馈（含 `VMessageHost` / `VToastHost` / `VContextMenu`）、工作区基础组件与 11 个 AI / Agent 专属组件。
+- **内置 SVG 与远程图标体系**：包含 165 个静态图标与 14 个动效 SVG，内置 XSS 安全消毒、作用域隔离，以及 `loadRemoteIcons()` 远程清单加载（支持 `localStorage` 缓存与 ETag 校验）。
+
+## 快速上手
 
 ```bash
 pnpm add vork-ui
 ```
 
-## 仓库结构
+```ts
+import { createApp } from 'vue'
+import 'vork-ui/style.css'
+import App from './App.vue'
 
-| 目录          | 说明                                             |
-| ------------- | ------------------------------------------------ |
-| `packages/ui` | 组件库源码，发布到 npm 的 `vork-ui`              |
-| `apps/docs`   | VitePress 文档站，部署到 <https://ui.vorkweb.cn> |
-
-## 本地开发
-
-需要 Node.js `>= 22.12.0` 与 pnpm `10.33.3`。
-
-```bash
-pnpm install
-pnpm dev          # 构建组件库并启动文档站，默认 http://127.0.0.1:5176
-pnpm lint
-pnpm format:check
-pnpm typecheck
-pnpm test
-pnpm build        # 构建组件库与文档站
+createApp(App).mount('#app')
 ```
 
-文档站引用的是组件库的构建产物（`packages/ui/dist`），修改组件后需要重新执行 `pnpm build:ui`。
+```vue
+<script setup lang="ts">
+import { VButton, useMessage } from 'vork-ui'
 
-## 提交规范
+const message = useMessage()
+</script>
 
-提交信息遵循 [Conventional Commits](https://www.conventionalcommits.org/)，由 commitlint 在 `commit-msg` 钩子中校验。
-
-## 发布到 npm
-
-`packages/ui` 通过 [`.github/workflows/publish.yml`](./.github/workflows/publish.yml) 发布。只有推送版本 tag（例如 `v1.1.0`）才会触发，日常 `main` 推送不会发布。发布使用 npm trusted publishing（OIDC），不需要 `NPM_TOKEN` 之类的长期 secret。
-
-发布前会校验 tag 与 `packages/ui/package.json` 的版本一致，并依次执行 `lint`、`format:check`、`typecheck`、`test`、`build`。若该版本已在 npm 上，workflow 会跳过 npm 发布并在日志与 Step Summary 中说明。发布完成后会自动读取 `packages/ui/CHANGELOG.md` 对应版本说明创建 GitHub Release（若未匹配则自动生成 Release Notes）。通过 trusted publishing 发布时，npm 会自动生成 provenance。
-
-### 一次性配置 trusted publisher
-
-`vork-ui` 已经在 npm 上，因此可以直接添加 trusted publisher：
-
-1. 用有 `vork-ui` 维护权限的账号登录 [npmjs.com](https://www.npmjs.com/)。
-2. 打开包页面 **vork-ui → Settings → Trusted Publisher**。
-3. 选择 **GitHub Actions**，填写：
-   - Organization or user: `skyiimaple`
-   - Repository: `vork-ui`
-   - Workflow filename: `publish.yml`（只填文件名，必须带 `.yml`）
-   - Environment name: 留空
-4. 在 Allowed actions 中勾选允许直接 **`npm publish`**。2026-09-03 之后新建的配置默认只允许 `npm stage publish`；本仓库 workflow 使用的是 `npm publish --access public`。
-5. 保存。配置后需在 2 天内完成第一次成功发布，否则该 trusted publisher 会过期，需要删掉后重建。
-6. 建议随后在 **Settings → Publishing access** 选择 “Require two-factor authentication and disallow tokens”，并撤销不再使用的 automation token。
-
-Workflow 权限为 `contents: write`（用于自动创建 GitHub Release）与 `id-token: write`（用于向 GitHub 申请 OIDC token）。
-
-### 发布新版本
-
-1. 修改 `packages/ui/package.json` 的 `version`（以及 changelog 等版本说明）。
-2. 合并到 `main`。
-3. 在合并后的提交上打与版本号一致的 tag 并推送。以 `1.1.0` 为例：
-
-```bash
-git checkout main
-git pull origin main
-git tag v1.1.0
-git push origin v1.1.0
+<template>
+  <v-button variant="primary" @click="message.success('准备就绪')">开始使用</v-button>
+</template>
 ```
 
-4. 在 Actions 中查看 **Publish vork-ui to npm**。成功后可在 <https://www.npmjs.com/package/vork-ui> 看到对应版本。
+完整组件示例与 API 文档请访问 <https://ui.vorkweb.cn> 或查看 [`packages/ui/README.md`](./packages/ui/README.md)。
+
+## 架构与仓库结构
+
+![vork-ui 架构图](./docs/architecture.svg)
+
+| 目录          | 包名           | 职责                                                             |
+| ------------- | -------------- | ---------------------------------------------------------------- |
+| `packages/ui` | `vork-ui`      | 组件库源码、样式令牌、图标体系与构建产物（发布至 npm）           |
+| `apps/docs`   | `vork-ui-docs` | VitePress 中文文档站与交互演示（部署至 <https://ui.vorkweb.cn>） |
+
+## 本地开发与常用脚本
+
+文档站直接消费组件库构建产物（`packages/ui/dist`），修改组件源码后需重新执行 `pnpm build:ui`。
+
+| 命令                 | 说明                                                              |
+| -------------------- | ----------------------------------------------------------------- |
+| `pnpm dev`           | 构建组件库并启动 VitePress 文档站（默认 `http://127.0.0.1:5176`） |
+| `pnpm build`         | 构建组件库与文档站全部产物                                        |
+| `pnpm build:ui`      | 仅构建 `packages/ui` 组件库                                       |
+| `pnpm typecheck`     | 构建组件库并递归执行 `vue-tsc` 类型检查                           |
+| `pnpm test`          | 构建组件库并运行 Vitest 单元测试                                  |
+| `pnpm lint`          | 递归运行 ESLint 检查                                              |
+| `pnpm format`        | Prettier 自动格式化                                               |
+| `pnpm format:check`  | Prettier 格式校验                                                 |
+| `pnpm icons:promote` | 将远程验证通过的 SVG 图标转正为内置静态图标                       |
+
+## 提交规范与发版流程
+
+- 提交信息遵循 Conventional Commits，并由 `commitlint` 在 `commit-msg` 钩子自动校验。
+- 发版由 [`.github/workflows/publish.yml`](./.github/workflows/publish.yml) 基于 npm Trusted Publishing（OIDC）自动执行：推送与 `packages/ui/package.json` 版本一致的 `v*` 标签后，自动完成全量检查、npm 发布，并提取 [`packages/ui/CHANGELOG.md`](./packages/ui/CHANGELOG.md) 对应章节创建 GitHub Release。
+
+```bash
+# 更新 packages/ui/package.json 与 packages/ui/CHANGELOG.md 并合入 main 后打标推送
+git tag -a v1.1.5 -m "发布 vork-ui 1.1.5"
+git push origin main && git push origin v1.1.5
+```
+
+## 关联项目
+
+- `vork-admin`、`vork-blog`、`vork-tool`、`vork-space`、`motionsvg-studio`：均直接消费 npm 上的 `vork-ui`
 
 ## License
 
