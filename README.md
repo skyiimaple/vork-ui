@@ -1,5 +1,9 @@
 # vork-ui
 
+[![npm version](https://img.shields.io/npm/v/vork-ui?color=f97316)](https://www.npmjs.com/package/vork-ui)
+[![npm downloads](https://img.shields.io/npm/dm/vork-ui?color=f97316)](https://www.npmjs.com/package/vork-ui)
+[![license](https://img.shields.io/npm/l/vork-ui)](./LICENSE)
+
 零依赖的 Vue 3 组件库：亮暗双主题设计令牌、可折叠应用壳层、AI 对话组件，内置静态与动效 SVG 图标。
 
 ![vork-ui 架构图](./docs/architecture.svg)
