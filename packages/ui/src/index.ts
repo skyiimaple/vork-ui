@@ -15,6 +15,14 @@ export {
   type ToastOptions,
   type ToastTone,
 } from './composables/use-toast'
+export {
+  useMessage,
+  type MessageItem,
+  type MessageOffset,
+  type MessageOptions,
+  type MessagePlacement,
+  type MessageTone,
+} from './composables/use-message'
 export { useConfirm, type ConfirmOptions, type PendingConfirm } from './composables/use-confirm'
 export {
   parseSseLines,
@@ -147,14 +155,11 @@ export { default as VTooltip } from './components/VTooltip.vue'
 export type { VTooltipProps } from './components/VTooltip.vue'
 export { default as VToastHost } from './components/VToastHost.vue'
 export type { VToastHostProps } from './components/VToastHost.vue'
+export { default as VMessageHost } from './components/VMessageHost.vue'
+export type { VMessageHostProps } from './components/VMessageHost.vue'
 
 export { default as VAvatar } from './components/VAvatar.vue'
-export type {
-  AvatarShape,
-  AvatarSize,
-  AvatarStatus,
-  VAvatarProps,
-} from './components/VAvatar.vue'
+export type { AvatarShape, AvatarSize, AvatarStatus, VAvatarProps } from './components/VAvatar.vue'
 export { default as VAvatarGroup } from './components/VAvatarGroup.vue'
 export type { VAvatarGroupProps, VAvatarItem } from './components/VAvatarGroup.vue'
 export { default as VBreadcrumb } from './components/VBreadcrumb.vue'

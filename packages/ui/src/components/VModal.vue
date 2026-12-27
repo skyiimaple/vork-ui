@@ -1,5 +1,15 @@
 <script setup lang="ts">
-import { onUnmounted, useId, watch } from 'vue'
+import {
+  Comment,
+  Fragment,
+  Text,
+  computed,
+  onUnmounted,
+  useId,
+  useSlots,
+  watch,
+  type VNode,
+} from 'vue'
 import VIconButton from './VIconButton.vue'
 
 export interface VModalProps {
@@ -26,7 +36,24 @@ const emit = defineEmits<{
   close: []
 }>()
 
+const slots = useSlots()
 const titleId = `vk-modal-title-${useId()}`
+
+function hasRenderableNodes(nodes: VNode[] | undefined): boolean {
+  if (!nodes || nodes.length === 0) return false
+  return nodes.some((node) => {
+    if (node.type === Comment) return false
+    if (node.type === Text) {
+      return typeof node.children === 'string' && node.children.trim().length > 0
+    }
+    if (node.type === Fragment) {
+      return Array.isArray(node.children) && hasRenderableNodes(node.children as VNode[])
+    }
+    return true
+  })
+}
+
+const hasBody = computed(() => hasRenderableNodes(slots.default?.()))
 
 function close() {
   emit('update:open', false)
@@ -69,7 +96,7 @@ onUnmounted(() => {
       <div v-if="open" class="vk-overlay-mask" @click="handleMaskClick">
         <div
           class="vk-modal"
-          :class="`vk-modal--${size}`"
+          :class="[`vk-modal--${size}`, { 'vk-modal--no-body': !hasBody }]"
           :role="role"
           aria-modal="true"
           :aria-labelledby="title ? titleId : undefined"
@@ -83,7 +110,7 @@ onUnmounted(() => {
             </slot>
             <v-icon-button v-if="closable" icon="x" label="关闭弹窗" size="sm" @click="close" />
           </header>
-          <div class="vk-modal__body">
+          <div v-if="hasBody" class="vk-modal__body">
             <slot />
           </div>
           <footer v-if="$slots.footer" class="vk-modal__footer">

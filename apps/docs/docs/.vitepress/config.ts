@@ -96,6 +96,7 @@ export default defineConfig({
           items: [
             { text: 'useTheme 主题管理', link: '/composables/use-theme' },
             { text: 'useToast 全局轻提示', link: '/composables/use-toast' },
+            { text: 'useMessage 全局消息', link: '/composables/use-message' },
             { text: 'useConfirm 命令式确认框', link: '/composables/use-confirm' },
             { text: 'useVirtualList 虚拟滚动', link: '/composables/use-virtual-list' },
             { text: 'useAiStream 流式状态管理', link: '/ai/use-ai-stream' },
@@ -200,6 +201,7 @@ export default defineConfig({
             { text: 'VTooltip 文字提示', link: '/components/tooltip' },
             { text: 'VCommandPalette 命令面板', link: '/components/command-palette' },
             { text: 'VToastHost 轻提示', link: '/components/toast' },
+            { text: 'VMessageHost 全局消息', link: '/components/message' },
           ],
         },
       ],

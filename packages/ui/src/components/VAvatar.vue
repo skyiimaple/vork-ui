@@ -88,10 +88,7 @@ const ariaLabel = computed(() => props.alt || props.name || '用户头像')
 <template>
   <span
     class="vk-avatar"
-    :class="[
-      isPresetSize ? `vk-avatar--${size}` : undefined,
-      `vk-avatar--${shape}`,
-    ]"
+    :class="[isPresetSize ? `vk-avatar--${size}` : undefined, `vk-avatar--${shape}`]"
     :style="rootStyle"
     :title="name || alt || undefined"
     role="img"

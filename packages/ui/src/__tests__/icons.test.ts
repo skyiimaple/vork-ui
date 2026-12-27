@@ -17,9 +17,9 @@ describe('built-in zero-dependency SVG icon system', () => {
     clearRegisteredIcons()
   })
 
-  it('ships 165+ static icons and 15 animated SVGs', () => {
+  it('ships 165+ static icons and 16 animated SVGs', () => {
     expect(Object.keys(STATIC_ICONS).length).toBeGreaterThanOrEqual(165)
-    expect(Object.keys(MOTION_ICONS)).toHaveLength(15)
+    expect(Object.keys(MOTION_ICONS)).toHaveLength(16)
     for (const key of [
       'search',
       'network',
@@ -53,6 +53,7 @@ describe('built-in zero-dependency SVG icon system', () => {
     }
     for (const key of [
       'brand-vork',
+      'brand-vork-space',
       'loading-orbit',
       'ai-spark',
       'ai-thinking',

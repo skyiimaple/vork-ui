@@ -14,6 +14,38 @@ export const MOTION_ICONS = {
   <path class="vk-b-path" d="M6.5 7.5L12 17l5.5-9.5" stroke="var(--vk-accent, #f97316)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
 </svg>`,
 
+  'brand-vork-space': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <style>
+    @keyframes vkSpaceSyncFlow {
+      to { stroke-dashoffset: -8.8; }
+    }
+    @keyframes vkSpaceNodePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+    .vk-bs-sync {
+      stroke-dasharray: 2.2 2.2;
+      animation: vkSpaceSyncFlow 2.2s linear infinite;
+    }
+    .vk-bs-left {
+      transform-origin: 9.6px 12.2px;
+      animation: vkSpaceNodePulse 2.6s ease-in-out infinite;
+    }
+    .vk-bs-right {
+      transform-origin: 22.4px 12.2px;
+      animation: vkSpaceNodePulse 2.6s ease-in-out 0.6s infinite;
+    }
+  </style>
+  <path d="M16 2.8L27.4 9.4V22.6L16 29.2L4.6 22.6V9.4L16 2.8Z" fill="var(--vk-accent-soft, rgba(249,115,22,0.12))" stroke="var(--vk-accent, #f97316)" stroke-opacity="0.48" stroke-width="1.5" stroke-linejoin="round" />
+  <path d="M16 2.8V10.2M4.6 9.4L11 13.1M27.4 9.4L21 13.1" stroke="var(--vk-accent, #f97316)" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round" />
+  <path class="vk-bs-sync" d="M11.6 12.2H20.4" stroke="var(--vk-info, #0284c7)" stroke-opacity="0.5" stroke-width="1.35" stroke-linecap="round" />
+  <path d="M9.6 12.2L16 23" stroke="var(--vk-accent, #f97316)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M22.4 12.2L16 23" stroke="var(--vk-info, #0284c7)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+  <circle class="vk-bs-left" cx="9.6" cy="12.2" r="2.6" fill="var(--vk-accent, #f97316)" stroke="var(--vk-bg-surface, #ffffff)" stroke-width="1.2" />
+  <circle class="vk-bs-right" cx="22.4" cy="12.2" r="2.6" fill="var(--vk-info, #0284c7)" stroke="var(--vk-bg-surface, #ffffff)" stroke-width="1.2" />
+  <circle cx="16" cy="23" r="2.5" fill="var(--vk-bg-surface, #ffffff)" stroke="var(--vk-accent, #f97316)" stroke-width="1.8" />
+</svg>`,
+
   'loading-orbit': `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
   <style>
     @keyframes vkOrbitCw { to { transform: rotate(360deg); } }

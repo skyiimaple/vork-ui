@@ -28,17 +28,11 @@ const emit = defineEmits<{
   'overflow-click': [hiddenItems: readonly VAvatarItem[]]
 }>()
 
-const visibleItems = computed(() =>
-  props.max > 0 ? props.items.slice(0, props.max) : props.items,
-)
+const visibleItems = computed(() => (props.max > 0 ? props.items.slice(0, props.max) : props.items))
 
-const hiddenItems = computed(() =>
-  props.max > 0 ? props.items.slice(props.max) : [],
-)
+const hiddenItems = computed(() => (props.max > 0 ? props.items.slice(props.max) : []))
 
-const overflowTitle = computed(() =>
-  hiddenItems.value.map((item) => item.name).join('、'),
-)
+const overflowTitle = computed(() => hiddenItems.value.map((item) => item.name).join('、'))
 
 const overflowStyle = computed<Record<string, string>>(() => {
   const style: Record<string, string> = {}
@@ -73,10 +67,7 @@ const overflowStyle = computed<Record<string, string>>(() => {
       v-if="hiddenItems.length > 0"
       type="button"
       class="vk-avatar-group__more"
-      :class="[
-        typeof size === 'string' ? `vk-avatar--${size}` : undefined,
-        `vk-avatar--${shape}`,
-      ]"
+      :class="[typeof size === 'string' ? `vk-avatar--${size}` : undefined, `vk-avatar--${shape}`]"
       :style="overflowStyle"
       :title="overflowTitle"
       :aria-label="`另外 ${hiddenItems.length} 位成员`"

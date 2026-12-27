@@ -87,7 +87,7 @@ function handleConfirm() {
     :close-on-esc="!loading"
     @update:open="(next) => !next && handleCancel()"
   >
-    <slot />
+    <slot v-if="$slots.default" />
     <template #footer>
       <v-button variant="outline" :disabled="loading" @click="handleCancel">
         {{ resolvedCancelText }}
