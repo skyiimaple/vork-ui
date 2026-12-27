@@ -56,8 +56,8 @@
 
   --vk-z-rail: 20;
   --vk-z-sticky: 30;
-  --vk-z-dropdown: 50;
   --vk-z-modal: 80;
+  --vk-z-dropdown: 90;
   --vk-z-toast: 100;
 }
 

@@ -2558,12 +2558,16 @@
 }
 
 /* Breadcrumb */
-.vk-breadcrumb {
+nav.vk-breadcrumb {
+  display: flex;
+  align-items: center;
+  width: 100%;
   min-width: 0;
+  max-width: 100%;
   font-family: var(--vk-font-sans);
 }
 
-.vk-breadcrumb__list {
+nav.vk-breadcrumb ol.vk-breadcrumb__list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -2571,14 +2575,19 @@
   align-items: center;
   flex-wrap: nowrap;
   gap: 2px;
+  width: 100%;
   min-width: 0;
   overflow: hidden;
 }
 
-.vk-breadcrumb__item {
+nav.vk-breadcrumb li.vk-breadcrumb__item,
+nav.vk-breadcrumb li.vk-breadcrumb__item + li.vk-breadcrumb__item {
+  margin: 0;
+  padding: 0;
   display: inline-flex;
   align-items: center;
   gap: 2px;
+  flex: 0 0 auto;
   min-width: 0;
 }
 
@@ -2594,12 +2603,15 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  min-width: 0;
   max-width: 180px;
+  overflow: hidden;
   padding: 3px 6px;
   border-radius: var(--vk-radius-sm);
   font-size: 13px;
   line-height: 1.4;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .vk-breadcrumb__link {
@@ -2629,6 +2641,7 @@
 }
 
 .vk-breadcrumb__label {
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2638,7 +2651,56 @@
   padding: 0 4px;
   color: var(--vk-text-muted);
   font-size: 13px;
+  flex-shrink: 0;
   user-select: none;
+}
+
+.vk-breadcrumb__collapse-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--vk-border);
+  border-radius: var(--vk-radius-sm);
+  background: var(--vk-bg-surface);
+  color: var(--vk-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color 0.14s ease,
+    border-color 0.14s ease,
+    color 0.14s ease;
+}
+
+.vk-breadcrumb__collapse-btn:hover,
+.vk-breadcrumb__collapse-btn--open {
+  background: var(--vk-bg-hover);
+  border-color: var(--vk-border-strong);
+  color: var(--vk-text-primary);
+}
+
+.vk-breadcrumb__menu {
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.vk-breadcrumb__menu-item {
+  text-decoration: none;
+}
+
+.vk-breadcrumb__menu-item--current {
+  font-weight: 600;
+  color: var(--vk-accent);
+  cursor: default;
+}
+
+.vk-breadcrumb__menu-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* ContextMenu */

@@ -222,7 +222,7 @@
 .vk-shell__backdrop {
   position: fixed;
   inset: 0;
-  z-index: var(--vk-z-dropdown);
+  z-index: calc(var(--vk-z-modal) - 10);
   background: var(--vk-bg-overlay);
 }
 
@@ -295,6 +295,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-width: 0;
 }
 
 .vk-topbar__left,
@@ -304,6 +305,16 @@
   align-items: center;
   gap: 10px;
   min-width: 0;
+}
+
+.vk-topbar__left {
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+
+.vk-topbar__right {
+  flex: 0 0 auto;
+  flex-shrink: 0;
 }
 
 .vk-topbar__progress {

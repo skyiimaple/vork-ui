@@ -95,6 +95,7 @@ import {
   clearRegisteredIcons,
   hasIcon,
   resolveIcon,
+  loadRemoteIcons,
   sanitizeSvgMarkup,
 } from 'vork-ui/icons'
 ```
@@ -102,6 +103,7 @@ import {
 - `registerIcons(entries)`：批量注册纯 VNode 数组（`readonly SvgNode[]`）或完整 `<svg>...</svg>` 字符串。
 - `unregisterIcon(name)` / `clearRegisteredIcons()`：卸载单个或清空全部自定义注册图标。
 - `hasIcon(name)` / `resolveIcon(name)`：检查或解析图标定义。
+- `loadRemoteIcons(endpoint, options?)`：从远程图标清单接口（例如 `vork-server` 的 `/api/v1/files/icons/manifest`）拉取 SVG 图标并自动注册到运行时图标表。默认启用 `localStorage` 缓存（优先立即注册缓存内容，再携带 `If-None-Match` ETag 静默校验 `304`），支持 `headers`、`cacheKey`（传 `false` 关闭缓存）、`kind`（`'static' | 'motion'`）与自定义 `fetch`。
 - `sanitizeSvgMarkup(raw, { scopeId })`：
   - 基于白名单移除 `<script>`、`<iframe>`、`<foreignObject>`、`on*` 事件属性与 `javascript:` / 非安全 `data:` URL；
   - 将 `<defs>` 内元素 `id` 改写为 `${scopeId}__${id}` 并同步更新 `url(#id)`、`href="#id"` 引用；

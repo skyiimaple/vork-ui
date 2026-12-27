@@ -1,6 +1,6 @@
 # 组件总览
 
-`vork-ui` 共导出 **55 个 Vue 3 组件**（含 11 个 AI 专属组件）与 **5 个组合式函数**，按职责分为以下 7 类。
+`vork-ui` 共导出 **60 个 Vue 3 组件**（含 11 个 AI 专属组件）与 **6 个组合式函数**，按职责分为以下 7 类。
 
 ## 布局与壳层 (3)
 
@@ -32,22 +32,25 @@
 | `VFormField`    | 表单项包装器（标签、必填标记、提示文案与错误提示） | [查看详情](/components/form-field)    |
 | `VFileDropzone` | 拖拽 / 点击文件上传区域，内置格式与大小校验        | [查看详情](/components/file-dropzone) |
 
-## 导航与主题 (7)
+## 导航与主题 (8)
 
-| 组件           | 说明                                              | 文档                                 |
-| -------------- | ------------------------------------------------- | ------------------------------------ |
-| `VThemeToggle` | 一键切换 Warm Studio / Obsidian 主题按钮          | [查看详情](/components/theme-toggle) |
-| `VSegmented`   | 分段控制器，支持图标与计数徽标                    | [查看详情](/components/tabs)         |
-| `VTabs`        | 线条 (`line`) 与胶囊 (`pill`) 两种风格的标签页    | [查看详情](/components/tabs)         |
-| `VFilterPills` | 支持单选与多选的胶囊筛选器                        | [查看详情](/components/filter-pills) |
-| `VCollapsible` | 支持受控 / 非受控模式的折叠面板                   | [查看详情](/components/collapsible)  |
-| `VPagination`  | 页码跳转与每页条数切换分页器                      | [查看详情](/components/pagination)   |
-| `VTree`        | 支持展开/折叠、节点选择与自定义节点插槽的树形控件 | [查看详情](/components/tree)         |
+| 组件           | 说明                                               | 文档                                 |
+| -------------- | -------------------------------------------------- | ------------------------------------ |
+| `VThemeToggle` | 一键切换 Warm Studio / Obsidian 主题按钮           | [查看详情](/components/theme-toggle) |
+| `VSegmented`   | 分段控制器，支持图标与计数徽标                     | [查看详情](/components/tabs)         |
+| `VTabs`        | 线条 (`line`) 与胶囊 (`pill`) 两种风格的标签页     | [查看详情](/components/tabs)         |
+| `VFilterPills` | 支持单选与多选的胶囊筛选器                         | [查看详情](/components/filter-pills) |
+| `VCollapsible` | 支持受控 / 非受控模式的折叠面板                    | [查看详情](/components/collapsible)  |
+| `VBreadcrumb`  | 层级路径导航，支持自定义分隔图标与超长路径自动折叠 | [查看详情](/components/breadcrumb)   |
+| `VPagination`  | 页码跳转与每页条数切换分页器                       | [查看详情](/components/pagination)   |
+| `VTree`        | 支持展开/折叠、节点选择与自定义节点插槽的树形控件  | [查看详情](/components/tree)         |
 
-## 数据展示 (14)
+## 数据展示 (16)
 
 | 组件              | 说明                                               | 文档                                      |
 | ----------------- | -------------------------------------------------- | ----------------------------------------- |
+| `VAvatar`         | 成员头像，支持首字母哈希回退、自定义尺寸与在线状态 | [查看详情](/components/avatar)            |
+| `VAvatarGroup`    | 叠放头像组，支持最大展示数与 `+N` 溢出折叠提示     | [查看详情](/components/avatar)            |
 | `VCard`           | 基础卡片容器（标题、副标题、操作区与底部栏）       | [查看详情](/components/card)              |
 | `VStatCard`       | 指标统计卡（主数值、增量徽标、图标与说明）         | [查看详情](/components/card)              |
 | `VBadge`          | 7 种语义色调与圆点脉冲徽标                         | [查看详情](/components/badge-tag)         |
@@ -63,7 +66,7 @@
 | `VTextClamp`      | 多行文本折叠、内联/渐隐/浮层展开与复制             | [查看详情](/components/code-text)         |
 | `VEmptyState`     | 空状态插画、文案与动作引导区                       | [查看详情](/components/empty-state)       |
 
-## 浮层与反馈 (8)
+## 浮层与反馈 (10)
 
 | 组件              | 说明                                                   | 文档                                     |
 | ----------------- | ------------------------------------------------------ | ---------------------------------------- |
@@ -72,9 +75,11 @@
 | `VDrawer`         | 左右滑出抽屉面板                                       | [查看详情](/components/drawer)           |
 | `VPopover`        | 点击 / 悬停触发的气泡浮层                              | [查看详情](/components/popover-dropdown) |
 | `VDropdown`       | 带图标、分隔线与危险样式的下拉菜单                     | [查看详情](/components/popover-dropdown) |
+| `VContextMenu`    | 右键上下文菜单，支持视口边界防溢出与快捷键提示         | [查看详情](/components/context-menu)     |
 | `VTooltip`        | 支持详情说明与快捷键徽标的文字提示                     | [查看详情](/components/tooltip)          |
 | `VCommandPalette` | 全局命令搜索与键盘导航面板（默认支持 `⌘K` / `Ctrl+K`） | [查看详情](/components/command-palette)  |
 | `VToastHost`      | 全局 Toast 轻提示挂载容器                              | [查看详情](/components/toast)            |
+| `VMessageHost`    | 居中轻量级全局消息容器，支持上/中/下停靠与自定义高度   | [查看详情](/components/message)          |
 
 ## AI 与 Agent 套件 (11)
 

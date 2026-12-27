@@ -68,6 +68,56 @@ describe('VBreadcrumb', () => {
     expect(wrapper.text()).toContain('D')
     expect(wrapper.text()).not.toContain('B')
   })
+
+  it('collapses into an icon menu when container width overflows', async () => {
+    const callbacks: Array<() => void> = []
+    const OriginalRO = globalThis.ResizeObserver
+    globalThis.ResizeObserver = class MockResizeObserver {
+      constructor(cb: () => void) {
+        callbacks.push(cb)
+      }
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    } as unknown as typeof ResizeObserver
+
+    try {
+      const items = [
+        { key: 'ws', label: 'Alice 的协作空间', icon: 'layers', disabled: true },
+        { key: 'space', label: '产品研发空间', icon: 'folder' },
+        { key: 'doc', label: '欢迎使用 Vork Space', icon: 'file-text' },
+      ]
+      const wrapper = mount(VBreadcrumb, {
+        props: { items },
+        attachTo: document.body,
+      })
+
+      const navEl = wrapper.find('nav').element
+      const listEl = wrapper.find('ol').element
+      Object.defineProperty(navEl, 'clientWidth', { configurable: true, value: 140 })
+      Object.defineProperty(listEl, 'scrollWidth', { configurable: true, value: 360 })
+
+      callbacks.forEach((cb) => cb())
+      await nextTick()
+
+      const collapseBtn = wrapper.find('.vk-breadcrumb__collapse-btn')
+      expect(collapseBtn.exists()).toBe(true)
+
+      await collapseBtn.trigger('click')
+      await nextTick()
+
+      const menuItems = document.body.querySelectorAll('.vk-breadcrumb__menu [role="menuitem"]')
+      expect(menuItems.length).toBe(3)
+      ;(menuItems[1] as HTMLButtonElement).click()
+      await nextTick()
+
+      expect(wrapper.emitted('select')?.[0]).toEqual([items[1], 1])
+      expect(document.body.querySelector('.vk-breadcrumb__menu')).toBeNull()
+      wrapper.unmount()
+    } finally {
+      globalThis.ResizeObserver = OriginalRO
+    }
+  })
 })
 
 describe('VContextMenu', () => {

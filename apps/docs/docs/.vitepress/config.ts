@@ -173,6 +173,7 @@ export default defineConfig({
             { text: 'VSegmented & VTabs', link: '/components/tabs' },
             { text: 'VFilterPills 筛选胶囊', link: '/components/filter-pills' },
             { text: 'VCollapsible 折叠面板', link: '/components/collapsible' },
+            { text: 'VBreadcrumb 面包屑', link: '/components/breadcrumb' },
             { text: 'VPagination 分页', link: '/components/pagination' },
             { text: 'VTree 树形控件', link: '/components/tree' },
           ],
@@ -181,6 +182,7 @@ export default defineConfig({
           text: '数据展示',
           collapsed: false,
           items: [
+            { text: 'VAvatar & VAvatarGroup', link: '/components/avatar' },
             { text: 'VCard & VStatCard', link: '/components/card' },
             { text: 'VBadge & VTag', link: '/components/badge-tag' },
             { text: 'VDataTable 数据表格', link: '/components/data-table' },
@@ -198,6 +200,7 @@ export default defineConfig({
             { text: 'VModal & VConfirmDialog', link: '/components/modal' },
             { text: 'VDrawer 抽屉', link: '/components/drawer' },
             { text: 'VPopover & VDropdown', link: '/components/popover-dropdown' },
+            { text: 'VContextMenu 右键菜单', link: '/components/context-menu' },
             { text: 'VTooltip 文字提示', link: '/components/tooltip' },
             { text: 'VCommandPalette 命令面板', link: '/components/command-palette' },
             { text: 'VToastHost 轻提示', link: '/components/toast' },
