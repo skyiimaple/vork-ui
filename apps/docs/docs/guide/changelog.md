@@ -2,6 +2,19 @@
 
 `vork-ui` 遵循语义化版本（SemVer），通过版本 tag 经 npm Trusted Publishing（OIDC）自动发布。完整包级记录见仓库内 `packages/ui/CHANGELOG.md`。
 
+## 1.1.4
+
+### 新增
+
+- **工作区基础组件套件**：新增 `VAvatar`、`VAvatarGroup`、`VBreadcrumb`、`VContextMenu` 及完整交互文档；`VBreadcrumb` 支持容器宽度不足时自动收缩为单个图标按钮并弹出完整路径菜单。
+- **全局消息 `VMessageHost` & `useMessage`**：居中轻量级反馈体系，支持 `top` / `center` / `bottom` 停靠位置与 `offset` 自定义垂直高度。
+- **远程图标体系**：新增 `brand-vork-space` 动效图标、`loadRemoteIcons()` 远程 SVG 清单加载器（内置 `localStorage` 缓存与 `If-None-Match` ETag 校验）及 `pnpm icons:promote` 内置转正脚本。
+
+### 优化
+
+- **弹窗与轻提示细节**：修复 `VModal` / `VConfirmDialog` 无正文时的空白带与双边框问题，统一 `VToastHost` 图标与关闭按钮垂直对齐。
+- **顶栏、面包屑与浮层层级**：修复 `VBreadcrumb` 节点重叠与文档样式泄漏；优化 `VTopbar` 左右区弹性布局，并提升 `--vk-z-dropdown` 层级以兼容弹窗内下拉组件。
+
 ## 1.1.3
 
 ### 新增

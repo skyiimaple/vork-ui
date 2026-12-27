@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.1.4
+
+### 新增
+
+- 新增工作区基础组件：`VAvatar`、`VAvatarGroup`、`VBreadcrumb`、`VContextMenu`，并补充对应文档、交互演示与单元测试。
+- 新增 `VMessageHost` 与 `useMessage()` 全局消息能力，支持上 / 中 / 下（`top` / `center` / `bottom`）停靠与自定义 `offset` 垂直偏移。
+- 新增 `brand-vork-space` 动效图标、远程 SVG 图标清单加载器 `loadRemoteIcons()`（支持 `localStorage` 缓存与 ETag 校验）及 `icons:promote` 转正脚本。
+- `VBreadcrumb`：新增容器宽度不足时自动收缩为单个图标按钮并弹出完整路径下拉菜单的能力（`collapsible` / `collapseIcon`）。
+
+### 优化
+
+- 修复 `VModal` / `VConfirmDialog` 无正文时的空白间距与双边框问题，修复 `VToastHost` 垂直对齐。
+- 修复 `VBreadcrumb` 窄宽节点重叠与 VitePress `.vp-doc` 样式泄漏问题。
+- 优化 `VTopbar` 左右区域弹性收缩与 `--vk-z-dropdown` 层级，避免弹窗内下拉浮层被遮挡。
+
 ## 1.1.3
 
 ### 新增
