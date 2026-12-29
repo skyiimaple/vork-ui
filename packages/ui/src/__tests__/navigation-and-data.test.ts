@@ -350,6 +350,55 @@ describe('Data display, tree, and text clamp', () => {
     wrapper.unmount()
   })
 
+  it('VDataTable colgroup keeps non-fixed minWidth columns auto and aligns header scrollbar gutter', async () => {
+    const wrapper = mount(VDataTable, {
+      props: {
+        scrollX: 980,
+        selectable: true,
+        actionsWidth: '220px',
+        columns: [
+          { key: 'pinned', label: '标题', minWidth: '180px', fixed: 'left' },
+          { key: 'flex', label: '摘要', minWidth: '220px' },
+          { key: 'status', label: '状态', width: '104px' },
+        ],
+        rows: [{ id: 1, pinned: '文章', flex: '内容', status: 'ok' }],
+      },
+      slots: {
+        actions: '<button type="button">编辑</button>',
+      },
+    })
+
+    const headerCols = wrapper.findAll('.vk-table--header colgroup col')
+    const bodyCols = wrapper.findAll('.vk-table--body colgroup col')
+    expect(headerCols).toHaveLength(5)
+    expect(bodyCols).toHaveLength(5)
+
+    for (const cols of [headerCols, bodyCols]) {
+      expect(cols[0]!.attributes('style')).toContain('width: 40px')
+      expect(cols[1]!.attributes('style')).toContain('width: 180px')
+      expect(cols[2]!.attributes('style')).toBeUndefined()
+      expect(cols[3]!.attributes('style')).toContain('width: 104px')
+      expect(cols[4]!.attributes('style')).toContain('width: 220px')
+    }
+
+    const headerBar = wrapper.find('.vk-table-header-bar')
+    expect(headerBar.exists()).toBe(true)
+    const headerWrap = headerBar.find('.vk-table-header-wrap')
+    expect(headerWrap.exists()).toBe(true)
+
+    const bodyWrapEl = wrapper.find('.vk-table-body-wrap').element as HTMLElement
+    Object.defineProperty(bodyWrapEl, 'offsetWidth', { value: 800, configurable: true })
+    Object.defineProperty(bodyWrapEl, 'clientWidth', { value: 794, configurable: true })
+    await wrapper.setProps({ density: 'compact' })
+    await nextTick()
+    await nextTick()
+
+    const headerWrapStyle = headerWrap.attributes('style') ?? ''
+    expect(headerWrapStyle).toContain('margin-right: 6px')
+    expect(headerWrapStyle).not.toContain('padding-right')
+    wrapper.unmount()
+  })
+
   it('VCodeBlock toggles copied state and VTree expands & selects nodes', async () => {
     const codeWrapper = mount(VCodeBlock, { props: { code: 'const x = 1', language: 'ts' } })
     await codeWrapper.find('button[aria-label="复制代码"]').trigger('click')

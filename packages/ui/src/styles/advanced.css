@@ -834,12 +834,17 @@
   color: var(--vk-text-secondary);
 }
 
-.vk-table-header-wrap {
+.vk-table-header-bar {
+  flex: 0 0 auto;
   width: 100%;
-  max-width: 100%;
-  overflow: hidden;
   background: var(--vk-bg-elevated);
   border-bottom: 1px solid var(--vk-border);
+  box-sizing: border-box;
+}
+
+.vk-table-header-wrap {
+  max-width: 100%;
+  overflow: hidden;
   box-sizing: border-box;
 }
 

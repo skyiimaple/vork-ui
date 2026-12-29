@@ -428,8 +428,9 @@ const tableMinWidth = computed(() => {
 const actionsColStyle = computed(() => ({ width: props.actionsWidth }))
 
 function getColGroupStyle(col: VTableColumn): Record<string, string> | undefined {
-  const width = col.width || col.minWidth
-  return width ? { width } : undefined
+  if (col.width) return { width: col.width }
+  if (col.fixed && col.minWidth) return { width: col.minWidth }
+  return undefined
 }
 
 function resolveColWidth(key: string, fallback: number): number {
@@ -781,79 +782,81 @@ defineExpose({
         <span v-if="hiddenCount > 0" class="vk-table__settings-dot" aria-hidden="true" />
       </button>
 
-      <div
-        ref="headerWrapRef"
-        class="vk-table-header-wrap"
-        :style="scrollbarWidth > 0 ? { paddingRight: `${scrollbarWidth}px` } : undefined"
-      >
-        <table
-          class="vk-table vk-table--header"
-          :class="`vk-table--${density}`"
-          :style="tableMinWidth ? { minWidth: tableMinWidth } : undefined"
+      <div class="vk-table-header-bar">
+        <div
+          ref="headerWrapRef"
+          class="vk-table-header-wrap"
+          :style="scrollbarWidth > 0 ? { marginRight: `${scrollbarWidth}px` } : undefined"
         >
-          <colgroup>
-            <col v-if="selectable" style="width: 40px" />
-            <col v-for="col in visibleColumns" :key="col.key" :style="getColGroupStyle(col)" />
-            <col v-if="$slots.actions" :style="actionsColStyle" />
-          </colgroup>
-          <thead>
-            <tr>
-              <th
-                v-if="selectable"
-                data-fixed-key="__check__"
-                class="vk-table__cell--check"
-                :class="getSelectionFixedClasses()"
-                :style="isSelectionFixed ? { left: '0px' } : undefined"
-              >
-                <v-checkbox
-                  :model-value="allSelected"
-                  :indeterminate="someSelected"
-                  @update:model-value="toggleAll"
-                />
-              </th>
-              <th
-                v-for="col in visibleColumns"
-                :key="col.key"
-                :data-fixed-key="col.key"
-                :class="getCellFixedClasses(col)"
-                :style="getCellFixedStyle(col)"
-              >
-                <button
-                  v-if="col.sortable"
-                  type="button"
-                  class="vk-table__sort"
-                  :class="{ 'vk-table__sort--active': sortKey === col.key && Boolean(sortOrder) }"
-                  @click="handleSort(col)"
+          <table
+            class="vk-table vk-table--header"
+            :class="`vk-table--${density}`"
+            :style="tableMinWidth ? { minWidth: tableMinWidth } : undefined"
+          >
+            <colgroup>
+              <col v-if="selectable" style="width: 40px" />
+              <col v-for="col in visibleColumns" :key="col.key" :style="getColGroupStyle(col)" />
+              <col v-if="$slots.actions" :style="actionsColStyle" />
+            </colgroup>
+            <thead>
+              <tr>
+                <th
+                  v-if="selectable"
+                  data-fixed-key="__check__"
+                  class="vk-table__cell--check"
+                  :class="getSelectionFixedClasses()"
+                  :style="isSelectionFixed ? { left: '0px' } : undefined"
                 >
-                  <span>{{ col.label }}</span>
-                  <v-icon
-                    :name="
-                      sortKey === col.key && sortOrder
-                        ? sortOrder === 'asc'
-                          ? 'arrow-up'
-                          : 'arrow-down'
-                        : 'arrow-up-down'
-                    "
-                    :size="13"
+                  <v-checkbox
+                    :model-value="allSelected"
+                    :indeterminate="someSelected"
+                    @update:model-value="toggleAll"
                   />
-                </button>
-                <span v-else>{{ col.label }}</span>
-              </th>
-              <th
-                v-if="$slots.actions"
-                data-fixed-key="__actions__"
-                class="vk-table__cell--actions"
-                :class="getActionsFixedClasses()"
-                :style="{
-                  right: isActionsFixed ? '0px' : undefined,
-                  textAlign: actionsAlign,
-                }"
-              >
-                操作
-              </th>
-            </tr>
-          </thead>
-        </table>
+                </th>
+                <th
+                  v-for="col in visibleColumns"
+                  :key="col.key"
+                  :data-fixed-key="col.key"
+                  :class="getCellFixedClasses(col)"
+                  :style="getCellFixedStyle(col)"
+                >
+                  <button
+                    v-if="col.sortable"
+                    type="button"
+                    class="vk-table__sort"
+                    :class="{ 'vk-table__sort--active': sortKey === col.key && Boolean(sortOrder) }"
+                    @click="handleSort(col)"
+                  >
+                    <span>{{ col.label }}</span>
+                    <v-icon
+                      :name="
+                        sortKey === col.key && sortOrder
+                          ? sortOrder === 'asc'
+                            ? 'arrow-up'
+                            : 'arrow-down'
+                          : 'arrow-up-down'
+                      "
+                      :size="13"
+                    />
+                  </button>
+                  <span v-else>{{ col.label }}</span>
+                </th>
+                <th
+                  v-if="$slots.actions"
+                  data-fixed-key="__actions__"
+                  class="vk-table__cell--actions"
+                  :class="getActionsFixedClasses()"
+                  :style="{
+                    right: isActionsFixed ? '0px' : undefined,
+                    textAlign: actionsAlign,
+                  }"
+                >
+                  操作
+                </th>
+              </tr>
+            </thead>
+          </table>
+        </div>
       </div>
 
       <div
